@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="A shared record of decisions, votes, and commitments affecting the global commons.">
+  <title>The Global Commons vs The UN — Scoreboard</title>
+  <!--
+  THESIS: Make the relationship between global-commons decisions and UN action legible; refuse a passive wall of metrics.
+  OWN-WORLD: UN-blue ink, cool slate divisions, and restrained brass for Commons choices; ledger lines carry the interface.
+  STORY: Compare positions, record a decision, then carry its dates and contacts into the next conversation.
+  FIRST VIEWPORT: A compact masthead and thesis lead directly into four scoreboard measures and the first ledger rows.
+  FORM: Operate-mode scorecard-led ledger, staged as a two-column record and calendar; manually chosen, concept seed unavailable.
+  -->
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #071827;
+      --ink-raised: #0b2031;
+      --ink-panel: #10283a;
+      --ink-hover: #17364b;
+      --line: #284356;
+      --line-soft: #1d3547;
+      --paper: #f0f4f6;
+      --text: #d3dee4;
+      --muted: #a9bac5;
+      --blue: #8bc7e6;
+      --brass: #f0c978;
+      --green: #a9d8bd;
+      --coral: #f0aaa0;
+      --focus: #f4cb78;
+      --radius: 4px;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--ink);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: var(--blue); }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 8px;
+      inset-inline-start: 8px;
+      padding: 8px 12px;
+      transform: translateY(-160%);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .masthead {
+      border-bottom: 1px solid var(--line);
+      background: #091c2b;
+    }
+
+    .masthead-inner {
+      width: min(1240px, calc(100% - 64px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 650;
+      letter-spacing: .01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid #52758a;
+      border-radius: 50%;
+      color: var(--blue);
+    }
+
+    .brand-mark svg { width: 22px; height: 22px; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar select {
+      min-height: 38px;
+      padding: 6px 30px 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--ink-raised);
+      color: var(--paper);
+    }
+
+    .button {
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .button:hover { background: var(--ink-hover); border-color: #52758a; color: var(--paper); }
+    .button:active { background: #1b4058; }
+    .button[disabled] { opacity: .48; cursor: not-allowed; }
+
+    .button-primary {
+      border-color: var(--brass);
+      background: var(--brass);
+      color: #172433;
+      font-weight: 700;
+    }
+
+    .button-primary:hover { border-color: #ffda8b; background: #ffda8b; color: #172433; }
+    .button-small { min-height: 32px; padding: 4px 9px; font-size: 13px; }
+    .button-quiet { border-color: transparent; color: var(--muted); }
+    .button-danger:hover { border-color: var(--coral); color: var(--coral); }
+
+    main {
+      width: min(1240px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 44px 0 64px;
+    }
+
+    .intro {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 34px;
+      padding-bottom: 28px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 12px;
+      color: var(--paper);
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -.035em;
+      font-weight: 620;
+    }
+
+    .intro-copy {
+      max-width: 66ch;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .intro-actions {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .scoreboard {
+      padding: 20px 24px 23px;
+      border-top: 1px solid #537187;
+      border-bottom: 1px solid var(--line);
+      background: var(--ink-raised);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: var(--paper);
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 620;
+      letter-spacing: -.015em;
+    }
+
+    .section-heading p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sample-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #d3c59c;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .sample-label::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      content: "";
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .score {
+      min-height: 75px;
+      padding: 0 20px;
+      border-inline-start: 1px solid var(--line-soft);
+    }
+
+    .score:first-child { padding-inline-start: 0; border-inline-start: 0; }
+    .score:last-child { padding-inline-end: 0; }
+
+    .score-value {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--paper);
+      font-variant-numeric: tabular-nums;
+      font-size: 29px;
+      line-height: 1.2;
+      font-weight: 620;
+      letter-spacing: -.035em;
+    }
+
+    .score-label { color: var(--muted); font-size: 13px; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.58fr) minmax(310px, .92fr);
+      align-items: start;
+      gap: 34px;
+      margin-top: 38px;
+    }
+
+    .ledger-panel, .side-panel { min-width: 0; }
+
+    .panel-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel-heading h2 {
+      margin: 0;
+      color: var(--paper);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 620;
+      letter-spacing: -.02em;
+    }
+
+    .panel-heading p { max-width: 44ch; margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 19px 0 14px;
+      padding-bottom: 12px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      scrollbar-width: thin;
+    }
+
+    .filter-button {
+      flex: 0 0 auto;
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .filter-button:hover { color: var(--paper); }
+    .filter-button[aria-pressed="true"] { border-color: #597b8f; background: #173248; color: var(--paper); }
+
+    .ledger-list { margin: 0; padding: 0; list-style: none; }
+
+    .ledger-item {
+      padding: 19px 0 18px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .ledger-item:first-child { padding-top: 4px; }
+
+    .record-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .tier-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .tier-label::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .tier-national { color: #b6c8ed; }
+    .tier-regional { color: var(--green); }
+    .tier-global { color: var(--brass); }
+    .record-date { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+    .record-title {
+      margin: 0 0 8px;
+      color: var(--paper);
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 610;
+      letter-spacing: -.01em;
+    }
+
+    .record-summary { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+
+    .record-facts {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr minmax(76px, .62fr);
+      gap: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .fact-label {
+      display: block;
+      margin-bottom: 3px;
+      color: #92a8b7;
+      font-size: 11px;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .fact-value { color: var(--text); font-size: 13px; }
+    .impact { color: var(--green); font-weight: 620; }
+    .impact-moderate { color: var(--brass); }
+
+    .empty-state {
+      padding: 28px 18px;
+      border: 1px dashed #496477;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty-state strong { display: block; margin-bottom: 4px; color: var(--paper); }
+
+    .inline-form {
+      margin: 17px 0 19px;
+      padding: 19px;
+      border: 1px solid #3b5b70;
+      background: #0c2233;
+    }
+
+    .inline-form[hidden] { display: none; }
+    .inline-form h3 { margin: 0 0 14px; color: var(--paper); font-size: 17px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field { min-width: 0; }
+    .field-wide { grid-column: 1 / -1; }
+
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 620;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid #3a566a;
+      border-radius: var(--radius);
+      background: #071827;
+      color: var(--paper);
+    }
+
+    .field textarea { min-height: 76px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #99adba; opacity: 1; }
+    .form-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .form-message { min-height: 22px; margin: 9px 0 0; color: var(--green); font-size: 13px; }
+    .form-message[data-kind="error"] { color: var(--coral); }
+
+    .side-panel > section + section { margin-top: 36px; }
+
+    .event-list, .contact-list { margin: 0; padding: 0; list-style: none; }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      gap: 13px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .event-item:first-child { border-top-color: var(--line); }
+
+    .date-block {
+      align-self: start;
+      padding: 5px 3px 6px;
+      border: 1px solid #3d5a6e;
+      color: var(--paper);
+      text-align: center;
+    }
+
+    .date-month { display: block; color: var(--blue); font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .date-day { display: block; font-size: 21px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .event-title { margin: 0 0 3px; color: var(--paper); font-size: 14px; font-weight: 620; line-height: 1.35; }
+    .event-meta { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+    .event-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .reminder-toggle { display: inline-flex; align-items: center; gap: 7px; color: var(--text); font-size: 12px; cursor: pointer; }
+    .reminder-toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--brass); }
+    .event-actions { display: flex; align-items: center; gap: 4px; }
+    .ics-link { padding: 3px 0; border: 0; background: none; color: var(--blue); cursor: pointer; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+
+    .schedule-form {
+      margin-top: 12px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      background: var(--ink-raised);
+    }
+
+    .schedule-form[hidden] { display: none; }
+    .schedule-form .form-grid { grid-template-columns: 1fr; }
+    .schedule-form h3 { margin: 0 0 12px; color: var(--paper); font-size: 16px; }
+
+    .contacts-heading { margin-bottom: 10px; }
+    .contact-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .contact-name { display: block; color: var(--paper); font-size: 14px; font-weight: 620; }
+    .contact-role, .contact-email { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+    .contact-email { color: var(--blue); text-decoration: none; }
+    .contact-note { margin: 10px 0 0; color: #91a6b5; font-size: 11px; }
+
+    .export-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .export-label { margin-inline-end: 2px; color: var(--muted); font-size: 12px; }
+    .page-footer { margin-top: 46px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .page-footer p { max-width: 80ch; margin-bottom: 0; }
+    .toast { position: fixed; z-index: 10; inset-inline-end: 20px; bottom: 20px; max-width: min(400px, calc(100% - 40px)); padding: 12px 15px; border: 1px solid #54778c; background: #102c40; color: var(--paper); box-shadow: 0 8px 24px #0006; }
+    .toast[hidden] { display: none; }
+
+    [dir="rtl"] .brand-mark svg { transform: scaleX(-1); }
+    [dir="rtl"] .toolbar select { padding-right: 10px; padding-left: 30px; }
+    [dir="rtl"] .record-facts { direction: rtl; }
+    [dir="rtl"] .filters { direction: rtl; }
+
+    @media (max-width: 900px) {
+      .masthead-inner, main { width: min(100% - 40px, 760px); }
+      .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(260px, .85fr); gap: 26px; }
+      .intro { align-items: flex-start; flex-direction: column; gap: 18px; }
+      .intro-actions { justify-content: flex-start; }
+    }
+
+    @media (max-width: 680px) {
+      .masthead-inner, main { width: calc(100% - 32px); }
+      .masthead-inner { min-height: 68px; gap: 10px; }
+      .brand { gap: 8px; font-size: 12px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .toolbar { gap: 5px; }
+      .toolbar .button { width: 36px; min-width: 36px; height: 36px; padding: 5px; font-size: 0; }
+      .toolbar .button svg { width: 17px; height: 17px; }
+      .toolbar select { min-height: 36px; max-width: 104px; padding: 5px 23px 5px 7px; font-size: 12px; }
+      main { padding-top: 31px; }
+      h1 { font-size: 34px; }
+      .intro-copy { font-size: 14px; }
+      .scoreboard { padding: 17px 15px 18px; }
+      .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 17px; }
+      .score { min-height: 60px; padding: 0 12px; }
+      .score:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
+      .score:nth-child(even) { padding-inline-end: 0; }
+      .score-value { font-size: 25px; }
+      .section-heading { align-items: flex-start; }
+      .workspace { grid-template-columns: 1fr; gap: 36px; margin-top: 32px; }
+      .side-panel { display: contents; }
+      .side-panel > section + section { margin-top: 0; }
+      .record-facts { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .record-facts > :last-child { grid-column: auto; }
+      .panel-heading { align-items: flex-start; }
+      .panel-heading .button { padding: 6px 9px; white-space: nowrap; }
+      .inline-form { padding: 14px; }
+    }
+
+    @media (max-width: 390px) {
+      .masthead-inner, main { width: calc(100% - 24px); }
+      .brand { font-size: 11px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .toolbar select { max-width: 88px; }
+      h1 { font-size: 31px; }
+      .intro-actions .button { flex: 1 1 auto; }
+      .panel-heading { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #172633; font-size: 11pt; }
+      .masthead, .toolbar, .intro-actions, .filters, .panel-heading .button, .inline-form, .schedule-form, .event-actions, .export-strip, .ics-link, .reminder-toggle input, .contact-item .button, .toast, .skip-link { display: none !important; }
+      main { width: 100%; padding: 0; }
+      .intro { display: block; padding: 0 0 18px; }
+      h1, .section-heading h2, .panel-heading h2, .record-title, .event-title, .contact-name, .score-value { color: #10283a; }
+      .intro-copy, .score-label, .record-summary, .event-meta, .fact-value, .contact-role, .contact-email { color: #344b5a; }
+      .scoreboard { border-color: #8394a0; background: #eef3f6; }
+      .workspace { grid-template-columns: 1.4fr 1fr; gap: 26px; }
+      .score { border-color: #c9d2d8; }
+      .ledger-item, .event-item, .contact-item { border-color: #c9d2d8; break-inside: avoid; }
+      .sample-label { color: #67521e; }
+      .page-footer { color: #465967; }
+      a { color: #174e70; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#" aria-label="The Global Commons versus The UN scoreboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+            <circle cx="12" cy="12" r="8.5"></circle>
+            <path d="M3.8 12h16.4M12 3.5c2.2 2.2 3.3 5.1 3.3 8.5s-1.1 6.3-3.3 8.5c-2.2-2.2-3.3-5.1-3.3-8.5S9.8 5.7 12 3.5Z"></path>
+          </svg>
+        </span>
+        <span data-i18n="brand">The Global Commons vs The UN</span>
+      </a>
+      <div class="toolbar" aria-label="Page tools">
+        <label class="sr-only" for="language" data-i18n="languageLabel">Language</label>
+        <select id="language" aria-label="Language">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+          <option value="fa">فارسی</option>
+        </select>
+        <button class="button" type="button" id="print-button" data-i18n-title="print" title="Print or save as PDF" aria-label="Print or save as PDF">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"></path><path d="M17 11h.01"></path></svg>
+          <span data-i18n="print">Print / PDF</span>
+        </button>
+        <button class="button button-danger" type="button" id="reset-button" data-i18n-title="reset" title="Reset to sample data" aria-label="Reset to sample data">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"></path><path d="M3 3v5h5"></path></svg>
+          <span data-i18n="reset">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title" data-i18n="headline">A living ledger for the places we share.</h1>
+        <p class="intro-copy" data-i18n="intro">Follow how global commons proposals move through deliberation, UN votes, and real-world commitments. Keep the record useful between summits.</p>
+      </div>
+      <div class="intro-actions" aria-label="Export records">
+        <button class="button" type="button" id="export-json" data-i18n="exportJson">Export JSON</button>
+        <button class="button" type="button" id="export-markdown" data-i18n="exportMarkdown">Export Markdown</button>
+      </div>
+    </section>
+
+    <section class="scoreboard" aria-labelledby="scoreboard-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="scoreboard-title" data-i18n="scoreboard">Scoreboard</h2>
+          <p data-i18n="scoreboardHint">A concise view of the current record</p>
+        </div>
+        <span class="sample-label" data-i18n="sampleData">Illustrative sample data</span>
+      </div>
+      <div class="score-grid" aria-live="polite">
+        <div class="score"><span class="score-value" id="score-records">0</span><span class="score-label" data-i18n="trackedRecords">Tracked records</span></div>
+        <div class="score"><span class="score-value" id="score-global">0</span><span class="score-label" data-i18n="globalDecisions">Global decisions</span></div>
+        <div class="score"><span class="score-value" id="score-events">0</span><span class="score-label" data-i18n="upcomingEvents">Upcoming events</span></div>
+        <div class="score"><span class="score-value" id="score-contacts">0</span><span class="score-label" data-i18n="organizations">Organizations</span></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="ledger-panel" aria-labelledby="ledger-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="ledger-title" data-i18n="ledger">Deliberation ledger</h2>
+            <p data-i18n="ledgerHint">Compare Commons positions with UN outcomes, then record what changes.</p>
+          </div>
+          <button class="button button-primary" type="button" id="toggle-entry" aria-expanded="false" aria-controls="entry-form">
+            <span aria-hidden="true">+</span><span data-i18n="addRecord">Add record</span>
+          </button>
+        </div>
+
+        <form class="inline-form" id="entry-form" hidden>
+          <h3 data-i18n="newRecord">New ledger record</h3>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label for="entry-title" data-i18n="proposal">Proposal or decision</label>
+              <input id="entry-title" name="title" required maxlength="120" placeholder="e.g. Shared ocean monitoring">
+            </div>
+            <div class="field">
+              <label for="entry-date" data-i18n="date">Date</label>
+              <input id="entry-date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="entry-tier" data-i18n="tier">Tier</label>
+              <select id="entry-tier" name="tier">
+                <option value="Local" data-i18n="local">Local</option>
+                <option value="National" data-i18n="national">National</option>
+                <option value="Regional" data-i18n="regional">Regional</option>
+                <option value="Global" data-i18n="global">Global</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-commons" data-i18n="commonsVote">Commons vote</label>
+              <input id="entry-commons" name="commonsVote" required maxlength="60" placeholder="e.g. 18 yes · 3 no · 2 abstain">
+            </div>
+            <div class="field">
+              <label for="entry-un" data-i18n="unOutcome">UN outcome</label>
+              <input id="entry-un" name="unOutcome" required maxlength="90" placeholder="e.g. Resolution adopted">
+            </div>
+            <div class="field">
+              <label for="entry-un-vote" data-i18n="unVote">UN vote / veto</label>
+              <input id="entry-un-vote" name="unVote" required maxlength="90" placeholder="e.g. 146 yes · no veto recorded">
+            </div>
+            <div class="field">
+              <label for="entry-impact" data-i18n="impact">Impact</label>
+              <select id="entry-impact" name="impact">
+                <option value="High" data-i18n="high">High</option>
+                <option value="Moderate" data-i18n="moderate">Moderate</option>
+                <option value="Emerging" data-i18n="emerging">Emerging</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="entry-summary" data-i18n="note">Note / implementation signal</label>
+              <textarea id="entry-summary" name="summary" maxlength="280" placeholder="What changed, and what should be watched next?"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" data-i18n="saveRecord">Save record</button>
+            <button class="button" type="button" id="cancel-entry" data-i18n="cancel">Cancel</button>
+          </div>
+          <p class="form-message" id="entry-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="filters" role="group" aria-label="Filter records by tier" data-i18n-aria="filterRecords">
+          <button class="filter-button" type="button" data-filter="All" aria-pressed="true" data-i18n="allTiers">All tiers</button>
+          <button class="filter-button" type="button" data-filter="Local" aria-pressed="false" data-i18n="local">Local</button>
+          <button class="filter-button" type="button" data-filter="National" aria-pressed="false" data-i18n="national">National</button>
+          <button class="filter-button" type="button" data-filter="Regional" aria-pressed="false" data-i18n="regional">Regional</button>
+          <button class="filter-button" type="button" data-filter="Global" aria-pressed="false" data-i18n="global">Global</button>
+        </div>
+        <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
+        <ol class="ledger-list" id="ledger-list"></ol>
+      </section>
+
+      <aside class="side-panel" aria-label="Calendar and organizations">
+        <section aria-labelledby="calendar-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="calendar-title" data-i18n="calendar">Event calendar</h2>
+              <p data-i18n="calendarHint">Upcoming dates and reminders</p>
+            </div>
+            <button class="button button-small" id="toggle-event" type="button" aria-expanded="false" aria-controls="event-form" data-i18n="addEvent">Add event</button>
+          </div>
+          <div class="export-strip" style="margin-top:0;padding-top:0;border-top:0">
+            <span class="export-label" data-i18n="calendarExport">Calendar</span>
+            <button class="button button-small" id="export-reminders" type="button" disabled data-i18n="exportReminders">Export reminders (.ics)</button>
+          </div>
+          <form class="schedule-form" id="event-form" hidden>
+            <h3 data-i18n="scheduleEvent">Schedule an event</h3>
+            <div class="form-grid">
+              <div class="field"><label for="event-title" data-i18n="eventName">Event name</label><input id="event-title" name="title" required maxlength="120"></div>
+              <div class="field"><label for="event-date" data-i18n="dateAndTime">Date and time</label><input id="event-date" name="date" type="datetime-local" required></div>
+              <div class="field"><label for="event-location" data-i18n="location">Location / link</label><input id="event-location" name="location" maxlength="120" placeholder="City or meeting link"></div>
+              <div class="field"><label for="event-note" data-i18n="eventNote">Purpose</label><input id="event-note" name="note" maxlength="160"></div>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary button-small" type="submit" data-i18n="saveEvent">Save event</button>
+              <button class="button button-small" type="button" id="cancel-event" data-i18n="cancel">Cancel</button>
+            </div>
+            <p class="form-message" id="event-message" role="status" aria-live="polite"></p>
+          </form>
+          <ol class="event-list" id="event-list"></ol>
+        </section>
+
+        <section aria-labelledby="contacts-title">
+          <div class="panel-heading contacts-heading">
+            <div>
+              <h2 id="contacts-title" data-i18n="contacts">Organization contacts</h2>
+              <p data-i18n="contactsHint">Keep the right people close to the record.</p>
+            </div>
+          </div>
+          <ul class="contact-list" id="contact-list"></ul>
+          <p class="contact-note" data-i18n="contactDisclaimer">Illustrative contact details only. Replace with verified organizational contacts before use.</p>
+        </section>
+      </aside>
+    </div>
+
+    <div class="export-strip" aria-label="Data exports">
+      <span class="export-label" data-i18n="downloadRecord">Download this record</span>
+      <button class="button button-small" type="button" id="export-json-bottom" data-i18n="exportJson">Export JSON</button>
+      <button class="button button-small" type="button" id="export-markdown-bottom" data-i18n="exportMarkdown">Export Markdown</button>
+      <button class="button button-small" type="button" id="print-bottom" data-i18n="printPdf">Print / Save PDF</button>
+    </div>
+
+    <footer class="page-footer">
+      <p data-i18n="footerNote">This independent scoreboard is a working record, not an official UN publication. Sample decisions, events, and contacts are illustrative and should be replaced with verified information.</p>
+    </footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <style>
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  </style>
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "global-commons-scoreboard-v1";
+      const translations = {
+        en: {
+          skip: "Skip to content", brand: "The Global Commons vs The UN", languageLabel: "Language",
+          print: "Print / PDF", printPdf: "Print / Save PDF", reset: "Reset", headline: "A living ledger for the places we share.",
+          intro: "Follow how global commons proposals move through deliberation, UN votes, and real-world commitments. Keep the record useful between summits.",
+          exportJson: "Export JSON", exportMarkdown: "Export Markdown", scoreboard: "Scoreboard", scoreboardHint: "A concise view of the current record",
+          sampleData: "Illustrative sample data", trackedRecords: "Tracked records", globalDecisions: "Global decisions",
+          upcomingEvents: "Upcoming events", organizations: "Organizations", ledger: "Deliberation ledger",
+          ledgerHint: "Compare Commons positions with UN outcomes, then record what changes.", addRecord: "Add record",
+          newRecord: "New ledger record", proposal: "Proposal or decision", date: "Date", tier: "Tier", local: "Local",
+          national: "National", regional: "Regional", global: "Global",           commonsVote: "Commons vote", unOutcome: "UN outcome", unVote: "UN vote / veto",
+          impact: "Impact", high: "High", moderate: "Moderate", emerging: "Emerging", note: "Note / implementation signal",
+          saveRecord: "Save record", cancel: "Cancel", allTiers: "All tiers", filterRecords: "Filter records by tier",
+          calendar: "Event calendar", calendarHint: "Upcoming dates and reminders", addEvent: "Add event",
+          calendarExport: "Calendar", exportReminders: "Export reminders (.ics)", scheduleEvent: "Schedule an event",
+          eventName: "Event name", dateAndTime: "Date and time", location: "Location / link", eventNote: "Purpose",
+          saveEvent: "Save event", contacts: "Organization contacts", contactsHint: "Keep the right people close to the record.",
+          contactDisclaimer: "Illustrative contact details only. Replace with verified organizational contacts before use.",
+          downloadRecord: "Download this record", footerNote: "This independent scoreboard is a working record, not an official UN publication. Sample decisions, events, and contacts are illustrative and should be replaced with verified information.",
+          commonsPosition: "Commons position", unVoteResult: "UN vote / veto", unOutcomeLabel: "UN outcome", impactLabel: "Impact", reminder: "Remind me",
+          downloadIcs: "Download .ics", exportContact: "Export vCard", noRecords: "No records in this tier yet.",
+          firstRecord: "Add a decision to begin the shared record.", noEvents: "No upcoming events recorded.",
+          highImpact: "High", moderateImpact: "Moderate", emergingImpact: "Emerging", recordSaved: "Record added to the ledger.",
+          eventSaved: "Event added to the calendar.", saveFailed: "This browser could not save the change. Export your data to keep a copy.",
+          resetConfirm: "Reset the ledger to its original illustrative sample data? Your saved changes will be removed.",
+          resetDone: "The sample record has been restored.", reminderExported: "Calendar reminders downloaded.",
+          filterAnnounce: "Showing {count} records for {tier}.", dateFormat: "{date}", schedule: "Schedule",
+          sampleRecord: "Illustrative entry", alertReset: "Reset to sample data", emptyEvents: "Add an event to start a shared calendar."
+        },
+        fr: {
+          skip: "Aller au contenu", brand: "Les biens communs mondiaux vs l’ONU", languageLabel: "Langue",
+          print: "Imprimer / PDF", printPdf: "Imprimer / enregistrer en PDF", reset: "Réinitialiser", headline: "Un registre vivant pour les lieux que nous partageons.",
+          intro: "Suivez les propositions concernant les biens communs, des délibérations aux votes de l’ONU et aux engagements concrets.",
+          exportJson: "Exporter JSON", exportMarkdown: "Exporter Markdown", scoreboard: "Tableau de bord", scoreboardHint: "Vue synthétique du registre",
+          sampleData: "Données d’exemple", trackedRecords: "Dossiers suivis", globalDecisions: "Décisions mondiales",
+          upcomingEvents: "Événements à venir", organizations: "Organisations", ledger: "Registre des délibérations",
+          ledgerHint: "Comparez les positions des biens communs aux résultats de l’ONU.", addRecord: "Ajouter un dossier",
+          newRecord: "Nouveau dossier", proposal: "Proposition ou décision", date: "Date", tier: "Échelon", local: "Local",
+          national: "National", regional: "Régional", global: "Mondial",           commonsVote: "Vote des biens communs", unOutcome: "Résultat ONU", unVote: "Vote / veto ONU",
+          impact: "Impact", high: "Élevé", moderate: "Modéré", emerging: "Émergent", note: "Note / signal de mise en œuvre",
+          saveRecord: "Enregistrer", cancel: "Annuler", allTiers: "Tous les échelons", filterRecords: "Filtrer par échelon",
+          calendar: "Calendrier", calendarHint: "Dates et rappels à venir", addEvent: "Ajouter un événement",
+          calendarExport: "Calendrier", exportReminders: "Exporter les rappels (.ics)", scheduleEvent: "Planifier un événement",
+          eventName: "Nom de l’événement", dateAndTime: "Date et heure", location: "Lieu / lien", eventNote: "Objet",
+          saveEvent: "Enregistrer", contacts: "Contacts des organisations", contactsHint: "Gardez les bons interlocuteurs près du registre.",
+          contactDisclaimer: "Coordonnées illustratives. Remplacez-les par des coordonnées vérifiées avant utilisation.",
+          downloadRecord: "Télécharger ce registre", footerNote: "Ce tableau indépendant n’est pas une publication officielle de l’ONU. Les exemples sont illustratifs et doivent être remplacés par des informations vérifiées.",
+          commonsPosition: "Position des biens communs", unVoteResult: "Vote / veto ONU", unOutcomeLabel: "Résultat ONU", impactLabel: "Impact", reminder: "Me rappeler",
+          downloadIcs: "Télécharger .ics", exportContact: "Exporter vCard", noRecords: "Aucun dossier à cet échelon.",
+          firstRecord: "Ajoutez une décision pour commencer le registre.", noEvents: "Aucun événement à venir.",
+          highImpact: "Élevé", moderateImpact: "Modéré", emergingImpact: "Émergent", recordSaved: "Dossier ajouté au registre.",
+          eventSaved: "Événement ajouté au calendrier.", saveFailed: "Impossible d’enregistrer dans ce navigateur. Exportez vos données pour en garder une copie.",
+          resetConfirm: "Rétablir les exemples initiaux ? Vos modifications enregistrées seront supprimées.",
+          resetDone: "Le registre d’exemple a été rétabli.", reminderExported: "Rappels téléchargés.",
+          filterAnnounce: "{count} dossiers affichés pour {tier}.", schedule: "Planifier", sampleRecord: "Exemple illustratif",
+          exportReminders: "Exporter les rappels (.ics)", alertReset: "Rétablir les exemples"
+        },
+        es: {
+          skip: "Ir al contenido", brand: "Los bienes comunes globales vs. la ONU", languageLabel: "Idioma",
+          print: "Imprimir / PDF", printPdf: "Imprimir / guardar PDF", reset: "Restablecer", headline: "Un registro vivo de los lugares que compartimos.",
+          intro: "Sigue las propuestas sobre los bienes comunes desde la deliberación y las votaciones de la ONU hasta los compromisos concretos.",
+          exportJson: "Exportar JSON", exportMarkdown: "Exportar Markdown", scoreboard: "Marcador", scoreboardHint: "Resumen del registro actual",
+          sampleData: "Datos de ejemplo", trackedRecords: "Registros", globalDecisions: "Decisiones globales",
+          upcomingEvents: "Próximos eventos", organizations: "Organizaciones", ledger: "Registro de deliberaciones",
+          ledgerHint: "Compara las posiciones de los bienes comunes con los resultados de la ONU.", addRecord: "Añadir registro",
+          newRecord: "Nuevo registro", proposal: "Propuesta o decisión", date: "Fecha", tier: "Nivel", local: "Local",
+          national: "Nacional", regional: "Regional", global: "Global",           commonsVote: "Voto de los bienes comunes", unOutcome: "Resultado ONU", unVote: "Voto / veto ONU",
+          impact: "Impacto", high: "Alto", moderate: "Moderado", emerging: "Emergente", note: "Nota / señal de aplicación",
+          saveRecord: "Guardar registro", cancel: "Cancelar", allTiers: "Todos los niveles", filterRecords: "Filtrar por nivel",
+          calendar: "Calendario", calendarHint: "Próximas fechas y recordatorios", addEvent: "Añadir evento",
+          calendarExport: "Calendario", exportReminders: "Exportar recordatorios (.ics)", scheduleEvent: "Programar evento",
+          eventName: "Nombre del evento", dateAndTime: "Fecha y hora", location: "Lugar / enlace", eventNote: "Objetivo",
+          saveEvent: "Guardar evento", contacts: "Contactos de organizaciones", contactsHint: "Mantén a las personas adecuadas cerca del registro.",
+          contactDisclaimer: "Datos de contacto ilustrativos. Sustitúyelos por contactos verificados antes de usar.",
+          downloadRecord: "Descargar este registro", footerNote: "Este marcador independiente no es una publicación oficial de la ONU. Los ejemplos son ilustrativos y deben sustituirse por información verificada.",
+          commonsPosition: "Posición de los bienes comunes", unVoteResult: "Voto / veto ONU", unOutcomeLabel: "Resultado ONU", impactLabel: "Impacto", reminder: "Recordarme",
+          downloadIcs: "Descargar .ics", exportContact: "Exportar vCard", noRecords: "Aún no hay registros en este nivel.",
+          firstRecord: "Añade una decisión para iniciar el registro.", noEvents: "No hay próximos eventos.",
+          highImpact: "Alto", moderateImpact: "Moderado", emergingImpact: "Emergente", recordSaved: "Registro añadido.",
+          eventSaved: "Evento añadido al calendario.", saveFailed: "El navegador no pudo guardar el cambio. Exporta tus datos para conservar una copia.",
+          resetConfirm: "¿Restablecer los datos de ejemplo? Se eliminarán los cambios guardados.",
+          resetDone: "Se restauró el registro de ejemplo.", reminderExported: "Recordatorios descargados.",
+          filterAnnounce: "Se muestran {count} registros para {tier}.", schedule: "Programar", sampleRecord: "Ejemplo ilustrativo"
+        },
+        ar: {
+          skip: "انتقل إلى المحتوى", brand: "المشاعات العالمية والأمم المتحدة", languageLabel: "اللغة",
+          print: "طباعة / PDF", printPdf: "طباعة / حفظ PDF", reset: "إعادة ضبط", headline: "سجل حيّ للأماكن التي نتشاركها.",
+          intro: "تابع مقترحات المشاعات العالمية عبر المداولات وتصويت الأمم المتحدة والالتزامات العملية.",
+          exportJson: "تصدير JSON", exportMarkdown: "تصدير Markdown", scoreboard: "لوحة النتائج", scoreboardHint: "عرض موجز للسجل الحالي",
+          sampleData: "بيانات توضيحية", trackedRecords: "السجلات المتابعة", globalDecisions: "القرارات العالمية",
+          upcomingEvents: "الفعاليات القادمة", organizations: "المنظمات", ledger: "سجل المداولات",
+          ledgerHint: "قارن مواقف المشاعات بنتائج الأمم المتحدة.", addRecord: "إضافة سجل", newRecord: "سجل جديد",
+          proposal: "المقترح أو القرار", date: "التاريخ", tier: "المستوى", local: "محلي", national: "وطني",
+          regional: "إقليمي", global: "عالمي",           commonsVote: "تصويت المشاعات", unOutcome: "نتيجة الأمم المتحدة", unVote: "تصويت / حق نقض الأمم المتحدة",
+          impact: "الأثر", high: "مرتفع", moderate: "متوسط", emerging: "ناشئ", note: "ملاحظة / إشارة تنفيذ",
+          saveRecord: "حفظ السجل", cancel: "إلغاء", allTiers: "جميع المستويات", filterRecords: "تصفية حسب المستوى",
+          calendar: "تقويم الفعاليات", calendarHint: "المواعيد والتذكيرات القادمة", addEvent: "إضافة فعالية",
+          calendarExport: "التقويم", exportReminders: "تصدير التذكيرات (.ics)", scheduleEvent: "جدولة فعالية",
+          eventName: "اسم الفعالية", dateAndTime: "التاريخ والوقت", location: "الموقع / الرابط", eventNote: "الغرض",
+          saveEvent: "حفظ الفعالية", contacts: "جهات اتصال المنظمات", contactsHint: "احتفظ بجهات الاتصال المناسبة بالقرب من السجل.",
+          contactDisclaimer: "بيانات الاتصال توضيحية. استبدلها ببيانات موثقة قبل الاستخدام.",
+          downloadRecord: "تنزيل هذا السجل", footerNote: "لوحة النتائج المستقلة هذه ليست منشوراً رسمياً للأمم المتحدة. الأمثلة توضيحية ويجب استبدالها بمعلومات موثقة.",
+          commonsPosition: "موقف المشاعات", unVoteResult: "تصويت / حق نقض الأمم المتحدة", unOutcomeLabel: "نتيجة الأمم المتحدة", impactLabel: "الأثر", reminder: "ذكّرني",
+          downloadIcs: "تنزيل .ics", exportContact: "تصدير vCard", noRecords: "لا توجد سجلات في هذا المستوى بعد.",
+          firstRecord: "أضف قراراً لبدء السجل المشترك.", noEvents: "لا توجد فعاليات قادمة مسجلة.",
+          highImpact: "مرتفع", moderateImpact: "متوسط", emergingImpact: "ناشئ", recordSaved: "أُضيف السجل.",
+          eventSaved: "أُضيفت الفعالية إلى التقويم.", saveFailed: "تعذّر على المتصفح حفظ التغيير. صدّر بياناتك للاحتفاظ بنسخة.",
+          resetConfirm: "هل تريد إعادة السجل إلى البيانات التوضيحية الأصلية؟ ستُحذف التغييرات المحفوظة.",
+          resetDone: "تمت استعادة السجل التوضيحي.", reminderExported: "تم تنزيل تذكيرات التقويم.",
+          filterAnnounce: "عرض {count} من السجلات للمستوى {tier}.", schedule: "جدولة", sampleRecord: "مثال توضيحي"
+        },
+        fa: {
+          skip: "رفتن به محتوا", brand: "مشاعات جهانی در برابر سازمان ملل", languageLabel: "زبان",
+          print: "چاپ / PDF", printPdf: "چاپ / ذخیره PDF", reset: "بازنشانی", headline: "دفتر زنده‌ای برای مکان‌هایی که با هم شریکیم.",
+          intro: "پیشنهادهای مربوط به مشاعات جهانی را از گفت‌وگو و رأی سازمان ملل تا تعهدهای عملی دنبال کنید.",
+          exportJson: "خروجی JSON", exportMarkdown: "خروجی Markdown", scoreboard: "تابلو وضعیت", scoreboardHint: "نمایی کوتاه از سوابق فعلی",
+          sampleData: "داده‌های نمونه", trackedRecords: "سوابق ثبت‌شده", globalDecisions: "تصمیم‌های جهانی",
+          upcomingEvents: "رویدادهای پیش‌رو", organizations: "سازمان‌ها", ledger: "دفتر مذاکرات",
+          ledgerHint: "مواضع مشاعات را با نتایج سازمان ملل مقایسه و تغییرات را ثبت کنید.", addRecord: "افزودن سابقه",
+          newRecord: "سابقه جدید", proposal: "پیشنهاد یا تصمیم", date: "تاریخ", tier: "سطح", local: "محلی",
+          national: "ملی", regional: "منطقه‌ای", global: "جهانی",           commonsVote: "رأی مشاعات", unOutcome: "نتیجه سازمان ملل", unVote: "رأی / وتوی سازمان ملل",
+          impact: "اثر", high: "زیاد", moderate: "متوسط", emerging: "در حال شکل‌گیری", note: "یادداشت / نشانه اجرا",
+          saveRecord: "ذخیره سابقه", cancel: "لغو", allTiers: "همه سطوح", filterRecords: "فیلتر سوابق بر اساس سطح",
+          calendar: "تقویم رویدادها", calendarHint: "تاریخ‌ها و یادآورها", addEvent: "افزودن رویداد",
+          calendarExport: "تقویم", exportReminders: "خروجی یادآورها (.ics)", scheduleEvent: "برنامه‌ریزی رویداد",
+          eventName: "نام رویداد", dateAndTime: "تاریخ و ساعت", location: "مکان / پیوند", eventNote: "هدف",
+          saveEvent: "ذخیره رویداد", contacts: "اطلاعات تماس سازمان‌ها", contactsHint: "افراد مرتبط را در دسترس نگه دارید.",
+          contactDisclaimer: "اطلاعات تماس نمونه است. پیش از استفاده، آن را با اطلاعات معتبر جایگزین کنید.",
+          downloadRecord: "دریافت این سابقه", footerNote: "این تابلوی مستقل، سند رسمی سازمان ملل نیست. رویدادها و اطلاعات نمونه جنبه نمایشی دارند و باید با داده‌های معتبر جایگزین شوند.",
+          commonsPosition: "موضع مشاعات", unVoteResult: "رأی / وتوی سازمان ملل", unOutcomeLabel: "نتیجه سازمان ملل", impactLabel: "اثر", reminder: "یادآوری",
+          downloadIcs: "دریافت .ics", exportContact: "خروجی vCard", noRecords: "هنوز سابقه‌ای در این سطح نیست.",
+          firstRecord: "برای آغاز دفتر مشترک، یک تصمیم اضافه کنید.", noEvents: "رویداد پیش‌رویی ثبت نشده است.",
+          highImpact: "زیاد", moderateImpact: "متوسط", emergingImpact: "در حال شکل‌گیری", recordSaved: "سابقه به دفتر افزوده شد.",
+          eventSaved: "رویداد به تقویم افزوده شد.", saveFailed: "مرورگر نتوانست تغییر را ذخیره کند. برای نگهداری نسخه، داده‌ها را خروجی بگیرید.",
+          resetConfirm: "دفتر به داده‌های نمونه اولیه بازگردد؟ تغییرات ذخیره‌شده حذف می‌شوند.",
+          resetDone: "دفتر نمونه بازیابی شد.", reminderExported: "یادآورهای تقویم دریافت شدند.",
+          filterAnnounce: "نمایش {count} سابقه برای سطح {tier}.", schedule: "برنامه‌ریزی", sampleRecord: "نمونه نمایشی"
+        }
+      };
+
+      const seedEntries = [
+        {
+          id: "sample-1", title: "High seas biodiversity framework", tier: "Global", date: "2026-10-28",
+          commonsVote: "18 yes · 3 no · 2 abstain", unVote: "146 yes · 3 no · no veto", unOutcome: "Resolution adopted",
+          impact: "High", summary: "Shared monitoring language advanced; implementation reporting remains the next test."
+        },
+        {
+          id: "sample-2", title: "Regional clean-air corridor", tier: "Regional", date: "2026-09-16",
+          commonsVote: "12 yes · 1 no · 1 abstain", unVote: "14 yes · 2 no · no veto", unOutcome: "Regional compact endorsed",
+          impact: "Moderate", summary: "Members agreed to publish a common emissions baseline before the next review."
+        },
+        {
+          id: "sample-3", title: "Critical minerals disclosure standard", tier: "National", date: "2026-08-04",
+          commonsVote: "9 yes · 4 no · 2 abstain", unVote: "Not called to vote", unOutcome: "Debate continued",
+          impact: "Emerging", summary: "Disclosure language is under review; community consultation is still open."
+        },
+        {
+          id: "sample-4", title: "Community watershed restoration fund", tier: "Local", date: "2026-06-11",
+          commonsVote: "15 yes · 0 no · 1 abstain", unVote: "No UN vote; local measure", unOutcome: "Pilot commitment recorded",
+          impact: "High", summary: "Local stewards set a shared water-quality checkpoint for the next season."
+        }
+      ];
+
+      const seedEvents = [
+        { id: "event-1", title: "Global commons policy roundtable", date: "2027-01-21T09:30", location: "Geneva · hybrid session", note: "Review shared decision criteria", reminder: true },
+        { id: "event-2", title: "Ocean governance working session", date: "2027-02-12T14:00", location: "Online", note: "Compare monitoring commitments", reminder: true },
+        { id: "event-3", title: "Commons implementation review", date: "2027-03-08T10:00", location: "Nairobi · working group", note: "Check reporting milestones", reminder: false }
+      ];
+
+      const seedContacts = [
+        { id: "org-1", name: "Ocean Commons Assembly", role: "Illustrative coordination desk", email: "coordination@ocean.example.invalid", org: "Ocean Commons Assembly" },
+        { id: "org-2", name: "Climate Accountability Forum", role: "Illustrative policy liaison", email: "liaison@climate.example.invalid", org: "Climate Accountability Forum" },
+        { id: "org-3", name: "Biodiversity Compact Desk", role: "Illustrative implementation contact", email: "desk@biodiversity.example.invalid", org: "Biodiversity Compact Desk" }
+      ];
+
+      const clone = (value) => JSON.parse(JSON.stringify(value));
+      let state = { entries: clone(seedEntries), events: clone(seedEvents), language: "en" };
+      let activeFilter = "All";
+      let toastTimer;
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const translate = (key) => (translations[state.language] && translations[state.language][key]) || translations.en[key] || key;
+      const safeText = (value) => String(value ?? "");
+
+      function notify(message) {
+        const toast = $("#toast");
+        toast.textContent = message;
+        toast.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => { toast.hidden = true; }, 4200);
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (!saved) return;
+          const parsed = JSON.parse(saved);
+          if (!parsed || !Array.isArray(parsed.entries) || !Array.isArray(parsed.events)) throw new Error("Saved scoreboard data has an unexpected shape.");
+          state = {
+            entries: parsed.entries,
+            events: parsed.events,
+            language: translations[parsed.language] ? parsed.language : "en"
+          };
+        } catch (error) {
+          console.error("Could not load saved scoreboard data.", error);
+          state = { entries: clone(seedEntries), events: clone(seedEvents), language: "en" };
+          window.setTimeout(() => notify("Saved data could not be read. The illustrative sample has been loaded; export any backup before resetting."), 0);
+        }
+      }
+
+      function saveState(successMessage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (successMessage) notify(successMessage);
+          render();
+          return true;
+        } catch (error) {
+          console.error("Could not save scoreboard data.", error);
+          notify(translate("saveFailed"));
+          render();
+          return false;
+        }
+      }
+
+      function localeCode() {
+        return ({ en: "en", fr: "fr-FR", es: "es-ES", ar: "ar", fa: "fa-IR" })[state.language] || "en";
+      }
+
+      function formatDate(value, options = { year: "numeric", month: "short", day: "numeric" }) {
+        if (!value) return "";
+        const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
+        if (Number.isNaN(date.getTime())) return value;
+        return new Intl.DateTimeFormat(localeCode(), options).format(date);
+      }
+
+      function renderLabels() {
+        $$("[data-i18n]").forEach((el) => { el.textContent = translate(el.dataset.i18n); });
+        $$("[data-i18n-title]").forEach((el) => {
+          el.title = translate(el.dataset.i18nTitle);
+          el.setAttribute("aria-label", translate(el.dataset.i18nTitle));
+        });
+        $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", translate(el.dataset.i18nAria)));
+        $("#language").value = state.language;
+        document.documentElement.lang = state.language;
+        document.documentElement.dir = ["ar", "fa"].includes(state.language) ? "rtl" : "ltr";
+      }
+
+      function renderScores() {
+        $("#score-records").textContent = state.entries.length;
+        $("#score-global").textContent = state.entries.filter((entry) => entry.tier === "Global").length;
+        const now = new Date();
+        $("#score-events").textContent = state.events.filter((event) => new Date(event.date) >= now).length;
+        $("#score-contacts").textContent = seedContacts.length;
+      }
+
+      function renderEntries() {
+        const list = $("#ledger-list");
+        const records = state.entries
+          .filter((entry) => activeFilter === "All" || entry.tier === activeFilter)
+          .slice()
+          .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        list.replaceChildren();
+        if (!records.length) {
+          const item = document.createElement("li");
+          item.className = "empty-state";
+          item.innerHTML = `<strong>${escapeHtml(translate("noRecords"))}</strong>${escapeHtml(translate("firstRecord"))}`;
+          list.append(item);
+        } else {
+          records.forEach((entry) => {
+            const item = document.createElement("li");
+            item.className = "ledger-item";
+            item.innerHTML = `
+              <div class="record-topline">
+                <span class="tier-label tier-${escapeHtml(entry.tier.toLowerCase())}">${escapeHtml(tierName(entry.tier))}</span>
+                <time class="record-date" datetime="${escapeHtml(entry.date)}">${escapeHtml(formatDate(entry.date))}</time>
+              </div>
+              <h3 class="record-title">${escapeHtml(entry.title)}</h3>
+              <p class="record-summary">${escapeHtml(entry.summary || translate("sampleRecord"))}</p>
+              <div class="record-facts">
+                <div><span class="fact-label">${escapeHtml(translate("commonsPosition"))}</span><span class="fact-value">${escapeHtml(entry.commonsVote)}</span></div>
+                <div><span class="fact-label">${escapeHtml(translate("unVoteResult"))}</span><span class="fact-value">${escapeHtml(entry.unVote || "—")}</span></div>
+                <div><span class="fact-label">${escapeHtml(translate("unOutcomeLabel"))}</span><span class="fact-value">${escapeHtml(entry.unOutcome)}</span></div>
+                <div><span class="fact-label">${escapeHtml(translate("impactLabel"))}</span><span class="fact-value ${entry.impact === "High" ? "impact" : "impact-moderate"}">${escapeHtml(impactName(entry.impact))}</span></div>
+              </div>`;
+            list.append(item);
+          });
+        }
+        $("#filter-status").textContent = translate("filterAnnounce")
+          .replace("{count}", String(records.length))
+          .replace("{tier}", activeFilter === "All" ? translate("allTiers") : tierName(activeFilter));
+      }
+
+      function renderEvents() {
+        const list = $("#event-list");
+        const now = new Date();
+        const events = state.events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        list.replaceChildren();
+        const upcoming = events.filter((event) => new Date(event.date) >= now);
+        if (!events.length) {
+          const empty = document.createElement("li");
+          empty.className = "empty-state";
+          empty.textContent = translate("emptyEvents");
+          list.append(empty);
+        } else {
+          events.forEach((event) => {
+            const date = new Date(event.date);
+            const item = document.createElement("li");
+            item.className = "event-item";
+            item.innerHTML = `
+              <time class="date-block" datetime="${escapeHtml(event.date)}">
+                <span class="date-month">${escapeHtml(new Intl.DateTimeFormat(localeCode(), { month: "short" }).format(date))}</span>
+                <span class="date-day">${escapeHtml(new Intl.DateTimeFormat(localeCode(), { day: "2-digit" }).format(date))}</span>
+              </time>
+              <div>
+                <h3 class="event-title">${escapeHtml(event.title)}</h3>
+                <p class="event-meta">${escapeHtml(formatDate(event.date, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} · ${escapeHtml(event.location || translate("schedule"))}<br>${escapeHtml(event.note || "")}</p>
+                <div class="event-controls">
+                  <label class="reminder-toggle">
+                    <input type="checkbox" data-reminder="${escapeHtml(event.id)}" ${event.reminder ? "checked" : ""} aria-label="${escapeHtml(translate("reminder"))}: ${escapeHtml(event.title)}">
+                    <span>${escapeHtml(translate("reminder"))}</span>
+                  </label>
+                  <div class="event-actions">
+                    <button class="ics-link" type="button" data-ics="${escapeHtml(event.id)}">${escapeHtml(translate("downloadIcs"))}</button>
+                  </div>
+                </div>
+              </div>`;
+            list.append(item);
+          });
+        }
+        $("#export-reminders").disabled = !upcoming.some((event) => event.reminder);
+      }
+
+      function renderContacts() {
+        const list = $("#contact-list");
+        list.replaceChildren();
+        seedContacts.forEach((contact) => {
+          const item = document.createElement("li");
+          item.className = "contact-item";
+          item.innerHTML = `
+            <div>
+              <span class="contact-name">${escapeHtml(contact.name)}</span>
+              <span class="contact-role">${escapeHtml(contact.role)}</span>
+              <a class="contact-email" href="mailto:${escapeHtml(contact.email)}">${escapeHtml(contact.email)}</a>
+            </div>
+            <button class="button button-small" type="button" data-vcard="${escapeHtml(contact.id)}">${escapeHtml(translate("exportContact"))}</button>`;
+          list.append(item);
+        });
+      }
+
+      function render() {
+        renderLabels();
+        renderScores();
+        renderEntries();
+        renderEvents();
+        renderContacts();
+        $$("[data-filter]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === activeFilter)));
+      }
+
+      function tierName(tier) {
+        const keys = { Local: "local", National: "national", Regional: "regional", Global: "global" };
+        return translate(keys[tier] || tier);
+      }
+
+      function impactName(impact) {
+        const keys = { High: "highImpact", Moderate: "moderateImpact", Emerging: "emergingImpact" };
+        return translate(keys[impact] || impact);
+      }
+
+      function escapeHtml(value) {
+        return safeText(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[char]);
+      }
+
+      function downloadFile(name, content, type) {
+        const blob = new Blob([content], { type });
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.download = name;
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+      }
+
+      function exportData() {
+        return {
+          exportedAt: new Date().toISOString(),
+          source: "Global Commons vs The UN Scoreboard — illustrative local record",
+          entries: state.entries,
+          events: state.events,
+          organizations: seedContacts
+        };
+      }
+
+      function exportJson() {
+        downloadFile("global-commons-scoreboard.json", JSON.stringify(exportData(), null, 2), "application/json;charset=utf-8");
+        notify("JSON export downloaded.");
+      }
+
+      function exportMarkdown() {
+        const lines = [
+          "# The Global Commons vs The UN — Scoreboard",
+          "",
+          `Exported: ${new Date().toISOString()}`,
+          "",
+          "> Illustrative local record. Verify sample information before external use.",
+          "",
+          "## Deliberation ledger",
+          "",
+          "| Date | Tier | Proposal / decision | Commons vote | UN vote / veto | UN outcome | Impact |",
+          "| --- | --- | --- | --- | --- | --- | --- |"
+        ];
+        state.entries.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach((entry) => {
+          lines.push(`| ${mdCell(entry.date)} | ${mdCell(entry.tier)} | ${mdCell(entry.title)} | ${mdCell(entry.commonsVote)} | ${mdCell(entry.unVote || "—")} | ${mdCell(entry.unOutcome)} | ${mdCell(entry.impact)} |`);
+          if (entry.summary) lines.push(`\n${entry.summary}\n`);
+        });
+        lines.push("", "## Upcoming events", "");
+        state.events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach((event) => {
+          lines.push(`- **${mdCell(formatDate(event.date, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} — ${mdCell(event.title)}**${event.location ? ` · ${mdCell(event.location)}` : ""}${event.reminder ? " · reminder on" : ""}`);
+        });
+        lines.push("", "## Organization contacts", "", ...seedContacts.map((contact) => `- **${mdCell(contact.name)}** — ${mdCell(contact.role)} · ${mdCell(contact.email)}`), "");
+        downloadFile("global-commons-scoreboard.md", lines.join("\n"), "text/markdown;charset=utf-8");
+        notify("Markdown export downloaded.");
+      }
+
+      function mdCell(value) { return safeText(value).replace(/\|/g, "\\|").replace(/\r?\n/g, " "); }
+
+      function icsEscape(value) {
+        return safeText(value).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+      }
+
+      function icsDate(value) {
+        const date = new Date(value);
+        return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      }
+
+      function buildIcs(events) {
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Commons Scoreboard//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+        events.forEach((event) => {
+          const start = new Date(event.date);
+          const end = new Date(start.getTime() + 45 * 60 * 1000);
+          lines.push("BEGIN:VEVENT");
+          lines.push(`UID:${icsEscape(event.id)}@commons-scoreboard.local`);
+          lines.push(`DTSTAMP:${icsDate(new Date().toISOString())}`);
+          lines.push(`DTSTART:${icsDate(event.date)}`);
+          lines.push(`DTEND:${icsDate(end.toISOString())}`);
+          lines.push(`SUMMARY:${icsEscape(event.title)}`);
+          if (event.location) lines.push(`LOCATION:${icsEscape(event.location)}`);
+          if (event.note) lines.push(`DESCRIPTION:${icsEscape(event.note)}`);
+          lines.push("END:VEVENT");
+        });
+        lines.push("END:VCALENDAR", "");
+        return lines.join("\r\n");
+      }
+
+      function downloadEvent(event) {
+        const slug = event.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "event";
+        downloadFile(`${slug}.ics`, buildIcs([event]), "text/calendar;charset=utf-8");
+      }
+
+      function makeVcard(contact) {
+        return [
+          "BEGIN:VCARD", "VERSION:3.0", `FN:${icsEscape(contact.name)}`, `ORG:${icsEscape(contact.org)}`,
+          `TITLE:${icsEscape(contact.role)}`, `EMAIL;TYPE=INTERNET:${icsEscape(contact.email)}`,
+          `NOTE:${icsEscape("Illustrative contact record. Verify details before use.")}`, "END:VCARD", ""
+        ].join("\r\n");
+      }
+
+      function closeForm(formId, buttonId) {
+        $(formId).hidden = true;
+        $(buttonId).setAttribute("aria-expanded", "false");
+      }
+
+      $("#language").addEventListener("change", (event) => {
+        state.language = event.target.value;
+        saveState();
+      });
+
+      $("#print-button").addEventListener("click", () => window.print());
+      $("#print-bottom").addEventListener("click", () => window.print());
+      $("#reset-button").addEventListener("click", () => {
+        if (!window.confirm(translate("resetConfirm"))) return;
+        state = { entries: clone(seedEntries), events: clone(seedEvents), language: state.language };
+        activeFilter = "All";
+        saveState(translate("resetDone"));
+      });
+      $("#export-json").addEventListener("click", exportJson);
+      $("#export-json-bottom").addEventListener("click", exportJson);
+      $("#export-markdown").addEventListener("click", exportMarkdown);
+      $("#export-markdown-bottom").addEventListener("click", exportMarkdown);
+
+      $("#toggle-entry").addEventListener("click", () => {
+        const form = $("#entry-form");
+        form.hidden = !form.hidden;
+        $("#toggle-entry").setAttribute("aria-expanded", String(!form.hidden));
+        if (!form.hidden) {
+          const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+          $("#entry-date").value = localToday.toISOString().slice(0, 10);
+          $("#entry-title").focus();
+        }
+      });
+      $("#cancel-entry").addEventListener("click", () => closeForm("#entry-form", "#toggle-entry"));
+      $("#entry-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        state.entries.unshift({
+          id: `entry-${Date.now()}`, title: data.get("title").trim(), tier: data.get("tier"),
+          date: data.get("date"), commonsVote: data.get("commonsVote").trim(), unVote: data.get("unVote").trim(), unOutcome: data.get("unOutcome").trim(),
+          impact: data.get("impact"), summary: data.get("summary").trim()
+        });
+        activeFilter = "All";
+        form.reset();
+        closeForm("#entry-form", "#toggle-entry");
+        saveState(translate("recordSaved"));
+      });
+
+      $$(".filter-button").forEach((button) => button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        renderEntries();
+        $$(".filter-button").forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+      }));
+
+      $("#toggle-event").addEventListener("click", () => {
+        const form = $("#event-form");
+        form.hidden = !form.hidden;
+        $("#toggle-event").setAttribute("aria-expanded", String(!form.hidden));
+        if (!form.hidden) {
+          const soon = new Date(Date.now() + 60 * 60 * 1000);
+          soon.setMinutes(0, 0, 0);
+          $("#event-date").value = new Date(soon.getTime() - soon.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+          $("#event-title").focus();
+        }
+      });
+      $("#cancel-event").addEventListener("click", () => closeForm("#event-form", "#toggle-event"));
+      $("#event-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        state.events.push({
+          id: `event-${Date.now()}`, title: data.get("title").trim(), date: data.get("date"),
+          location: data.get("location").trim(), note: data.get("note").trim(), reminder: true
+        });
+        form.reset();
+        closeForm("#event-form", "#toggle-event");
+        saveState(translate("eventSaved"));
+      });
+
+      $("#event-list").addEventListener("change", (event) => {
+        const id = event.target.dataset.reminder;
+        if (!id) return;
+        const target = state.events.find((item) => item.id === id);
+        if (!target) return;
+        target.reminder = event.target.checked;
+        saveState();
+      });
+      $("#event-list").addEventListener("click", (event) => {
+        const id = event.target.dataset.ics;
+        if (!id) return;
+        const target = state.events.find((item) => item.id === id);
+        if (target) downloadEvent(target);
+      });
+      $("#export-reminders").addEventListener("click", () => {
+        const now = new Date();
+        const selected = state.events.filter((event) => event.reminder && new Date(event.date) >= now);
+        if (!selected.length) return;
+        downloadFile("commons-scoreboard-reminders.ics", buildIcs(selected), "text/calendar;charset=utf-8");
+        notify(translate("reminderExported"));
+      });
+      $("#contact-list").addEventListener("click", (event) => {
+        const id = event.target.dataset.vcard;
+        if (!id) return;
+        const contact = seedContacts.find((item) => item.id === id);
+        if (contact) downloadFile(`${contact.id}.vcf`, makeVcard(contact), "text/vcard;charset=utf-8");
+      });
+
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
