@@ -25,6 +25,7 @@ The app is a standalone browser-based tool. Users review and filter records by l
 ## Capabilities and Constraints
 
 - The app provides JSON and Markdown exports, per-event and selected-reminder ICS exports, vCards, and print-to-PDF.
+- The app can be downloaded as a standalone HTML file for offline use; this is separate from exporting user records.
 - The interface includes English, French, Spanish, Arabic, and Persian selection; Arabic and Persian use right-to-left layout.
 - There are no live data feeds, authenticated accounts, or official organizational integrations.
 - Scores are manual reviewer assessments from 0 to 100 and are recorded separately from an alignment category. Votes never calculate the score.

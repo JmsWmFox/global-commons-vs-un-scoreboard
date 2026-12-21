@@ -192,10 +192,39 @@
 
     .intro-actions {
       display: flex;
-      flex: 0 0 auto;
+      flex: 0 1 480px;
       gap: 8px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .download-app-group {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      flex: 0 1 250px;
+      width: min(250px, 100%);
+      max-width: 100%;
+    }
+
+    .download-app-group .button { width: 100%; }
+
+    .download-app-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .intro-export-actions {
+      display: flex;
+      flex: 0 1 auto;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-content: start;
+      min-width: 0;
     }
 
     .scoreboard {
@@ -742,7 +771,7 @@
       .masthead-inner, main { width: min(100% - 40px, 760px); }
       .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(260px, .85fr); gap: 26px; }
       .intro { align-items: flex-start; flex-direction: column; gap: 18px; }
-      .intro-actions { justify-content: flex-start; }
+      .intro-actions { width: 100%; justify-content: flex-start; }
     }
 
     @media (max-width: 680px) {
@@ -853,9 +882,15 @@
         <h1 id="page-title" data-i18n="productTitle">The Global Commons vs The UN</h1>
         <p class="intro-copy" data-i18n="accountabilityIntro">Principles advise. UN actors decide. This scoreboard shows what aligned, what was opposed, what was traded off, and why.</p>
       </div>
-      <div class="intro-actions" aria-label="Export records">
-        <button class="button" type="button" id="export-json" data-i18n="exportJson">Export JSON</button>
-        <button class="button" type="button" id="export-markdown" data-i18n="exportMarkdown">Export Markdown</button>
+      <div class="intro-actions" role="group" aria-label="Download app and export data" data-i18n-aria="downloadAndExport">
+        <div class="download-app-group">
+          <a class="button button-primary" id="download-app" href="./index.html" download="global-commons-vs-un-scoreboard.html" data-i18n="downloadApp">Download app</a>
+          <p class="download-app-note" data-i18n="downloadAppNote">Standalone HTML file — not an installer. Runs offline; changes stay in this browser and do not sync with the live site.</p>
+        </div>
+        <div class="intro-export-actions">
+          <button class="button" type="button" id="export-json" data-i18n="exportJson">Export JSON</button>
+          <button class="button" type="button" id="export-markdown" data-i18n="exportMarkdown">Export Markdown</button>
+        </div>
       </div>
     </section>
 
@@ -1077,7 +1112,9 @@
           accountabilityIntro: "Principles advise. UN actors decide. This scoreboard shows what aligned, what was opposed, what was traded off, and why.",
           print: "Print / PDF", printPdf: "Print / Save PDF", reset: "Reset", headline: "A living ledger for the places we share.",
           intro: "Follow how global commons proposals move through deliberation, UN votes, and real-world commitments. Keep the record useful between summits.",
-          exportJson: "Export JSON", exportMarkdown: "Export Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Principles advise; UN actors decide. Compare guidance, votes, decisions, and consequences.",
+          exportJson: "Export JSON", exportMarkdown: "Export Markdown", downloadApp: "Download app",
+          downloadAppNote: "Standalone HTML file — not an installer. Runs offline; changes stay in this browser and do not sync with the live site.",
+          downloadAndExport: "Download app and export data", scoreboard: "SCOREBOARD", scoreboardHint: "Principles advise; UN actors decide. Compare guidance, votes, decisions, and consequences.",
           sampleData: "DEMO DATA — NOT AN OFFICIAL ASSESSMENT", trackedRecords: "Decisions tracked", globalDecisions: "Global decisions",
           overallReconciliation: "Overall reconciliation", dailyReconciliation: "Today's reconciliation", outOf100: "/ 100",
           howScoresWork: "How scores work:", scoreMethod: "A reviewer enters a 0–100 alignment score and a separate category. Scores include only non-demo decisions with a numeric score, rationale, and evidence text. Overall and daily figures are equal-weight means rounded to the nearest whole point; the daily window is the browser's local calendar date. Vote totals do not calculate the score, and sources are not independently verified.",
@@ -1126,7 +1163,9 @@
           skip: "Aller au contenu", brand: "Les biens communs mondiaux vs l’ONU", languageLabel: "Langue",
           print: "Imprimer / PDF", printPdf: "Imprimer / enregistrer en PDF", reset: "Réinitialiser", headline: "Un registre vivant pour les lieux que nous partageons.",
           intro: "Suivez les propositions concernant les biens communs, des délibérations aux votes de l’ONU et aux engagements concrets.",
-          exportJson: "Exporter JSON", exportMarkdown: "Exporter Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Les principes conseillent ; les acteurs de l’ONU décident. Comparez conseils, votes, décisions et conséquences.",
+          exportJson: "Exporter JSON", exportMarkdown: "Exporter Markdown", downloadApp: "Télécharger l’application",
+          downloadAppNote: "Fichier HTML autonome — pas un installateur. Fonctionne hors ligne ; les modifications restent dans ce navigateur et ne se synchronisent pas avec le site.",
+          downloadAndExport: "Télécharger l’application et exporter les données", scoreboard: "SCOREBOARD", scoreboardHint: "Les principes conseillent ; les acteurs de l’ONU décident. Comparez conseils, votes, décisions et conséquences.",
           sampleData: "DÉMO — PAS UNE ÉVALUATION OFFICIELLE", trackedRecords: "Décisions suivies", globalDecisions: "Décisions mondiales",
           upcomingEvents: "Événements à venir", organizations: "Organisations", ledger: "Registre des délibérations",
           ledgerHint: "Comparez les positions des biens communs aux résultats de l’ONU.", addRecord: "Ajouter un dossier",
@@ -1176,7 +1215,9 @@
           skip: "Ir al contenido", brand: "Los bienes comunes globales vs. la ONU", languageLabel: "Idioma",
           print: "Imprimir / PDF", printPdf: "Imprimir / guardar PDF", reset: "Restablecer", headline: "Un registro vivo de los lugares que compartimos.",
           intro: "Sigue las propuestas sobre los bienes comunes desde la deliberación y las votaciones de la ONU hasta los compromisos concretos.",
-          exportJson: "Exportar JSON", exportMarkdown: "Exportar Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Los principios aconsejan; los actores de la ONU deciden. Compara orientación, votos, decisiones y consecuencias.",
+          exportJson: "Exportar JSON", exportMarkdown: "Exportar Markdown", downloadApp: "Descargar la aplicación",
+          downloadAppNote: "Archivo HTML independiente, no es un instalador. Funciona sin conexión; los cambios permanecen en este navegador y no se sincronizan con el sitio.",
+          downloadAndExport: "Descargar la aplicación y exportar datos", scoreboard: "SCOREBOARD", scoreboardHint: "Los principios aconsejan; los actores de la ONU deciden. Compara orientación, votos, decisiones y consecuencias.",
           sampleData: "DEMOSTRACIÓN — NO ES UNA EVALUACIÓN OFICIAL", trackedRecords: "Decisiones registradas", globalDecisions: "Decisiones globales",
           upcomingEvents: "Próximos eventos", organizations: "Organizaciones", ledger: "Registro de deliberaciones",
           ledgerHint: "Compara las posiciones de los bienes comunes con los resultados de la ONU.", addRecord: "Añadir registro",
@@ -1225,7 +1266,9 @@
           skip: "انتقل إلى المحتوى", brand: "المشاعات العالمية والأمم المتحدة", languageLabel: "اللغة",
           print: "طباعة / PDF", printPdf: "طباعة / حفظ PDF", reset: "إعادة ضبط", headline: "سجل حيّ للأماكن التي نتشاركها.",
           intro: "تابع مقترحات المشاعات العالمية عبر المداولات وتصويت الأمم المتحدة والالتزامات العملية.",
-          exportJson: "تصدير JSON", exportMarkdown: "تصدير Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "المبادئ ترشد؛ وفاعلو الأمم المتحدة يقررون. قارن الإرشاد والتصويت والقرار والآثار.",
+          exportJson: "تصدير JSON", exportMarkdown: "تصدير Markdown", downloadApp: "تنزيل التطبيق",
+          downloadAppNote: "ملف HTML مستقل، وليس برنامج تثبيت. يعمل دون اتصال؛ تبقى التغييرات في هذا المتصفح ولا تتزامن مع الموقع المباشر.",
+          downloadAndExport: "تنزيل التطبيق وتصدير البيانات", scoreboard: "SCOREBOARD", scoreboardHint: "المبادئ ترشد؛ وفاعلو الأمم المتحدة يقررون. قارن الإرشاد والتصويت والقرار والآثار.",
           sampleData: "بيانات تجريبية — ليست تقييماً رسمياً", trackedRecords: "القرارات المسجلة", globalDecisions: "القرارات العالمية",
           upcomingEvents: "الفعاليات القادمة", organizations: "المنظمات", ledger: "سجل المداولات",
           ledgerHint: "قارن مواقف المشاعات بنتائج الأمم المتحدة.", addRecord: "إضافة سجل", newRecord: "سجل جديد",
@@ -1274,7 +1317,9 @@
           skip: "رفتن به محتوا", brand: "مشاعات جهانی در برابر سازمان ملل", languageLabel: "زبان",
           print: "چاپ / PDF", printPdf: "چاپ / ذخیره PDF", reset: "بازنشانی", headline: "دفتر زنده‌ای برای مکان‌هایی که با هم شریکیم.",
           intro: "پیشنهادهای مربوط به مشاعات جهانی را از گفت‌وگو و رأی سازمان ملل تا تعهدهای عملی دنبال کنید.",
-          exportJson: "خروجی JSON", exportMarkdown: "خروجی Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "اصول راهنمایی می‌کنند؛ تصمیم را کنشگران سازمان ملل می‌گیرند. راهنمایی، رأی، تصمیم و پیامدها را مقایسه کنید.",
+          exportJson: "خروجی JSON", exportMarkdown: "خروجی Markdown", downloadApp: "دانلود برنامه",
+          downloadAppNote: "فایل HTML مستقل است، نه نصب‌کننده. آفلاین اجرا می‌شود؛ تغییرات در همین مرورگر می‌ماند و با سایت زنده همگام نمی‌شود.",
+          downloadAndExport: "دانلود برنامه و خروجی گرفتن از داده‌ها", scoreboard: "SCOREBOARD", scoreboardHint: "اصول راهنمایی می‌کنند؛ تصمیم را کنشگران سازمان ملل می‌گیرند. راهنمایی، رأی، تصمیم و پیامدها را مقایسه کنید.",
           sampleData: "دمو — ارزیابی رسمی نیست", trackedRecords: "تصمیم‌های ثبت‌شده", globalDecisions: "تصمیم‌های جهانی",
           upcomingEvents: "رویدادهای پیش‌رو", organizations: "سازمان‌ها", ledger: "دفتر مذاکرات",
           ledgerHint: "مواضع مشاعات را با نتایج سازمان ملل مقایسه و تغییرات را ثبت کنید.", addRecord: "افزودن سابقه",

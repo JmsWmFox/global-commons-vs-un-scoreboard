@@ -15,6 +15,7 @@ Open `index.html` in a modern browser. No build step, dependencies, account, or 
 - Schedule events with the inline form.
 - Toggle event reminders and download an individual `.ics` file or all selected upcoming reminders.
 - Export the record as JSON or Markdown; export contacts as vCards; use Print / PDF for a printable view.
+- Use **Download app** to save a standalone `.html` copy of the app. It is not an installer or a data export; it runs offline in a browser. Changes remain in that browser and do not sync with the live site.
 - Choose English, French, Spanish, Arabic, or Persian. Arabic and Persian use right-to-left layout.
 - Reset returns the app to the original sample data and removes saved changes.
 

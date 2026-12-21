@@ -15,6 +15,7 @@ The app is an accountability dashboard for comparing principle advice with UN de
 
 - A narrow masthead carries identity, language, print, and reset controls.
 - The product title, accountability thesis, and SCOREBOARD lead directly to overall and local-day reconciliation panels, followed by four supporting measures.
+- The introduction offers a distinct Download app action for the standalone HTML file, separated from JSON and Markdown data exports.
 - Each decision places “Principles advise” beside “UN actors decide”; the alignment category, optional evidence-qualified score, honored/traded-off principles, impacts, actor attribution, rationale, and source text follow.
 - The primary workspace pairs the deliberation ledger with the chronological event calendar and contact directory.
 - At tablet widths the introduction stacks; at mobile widths the content becomes a single column, the advice/decision comparison and accountability breakdown reflow vertically, and score measures reduce to two columns.
