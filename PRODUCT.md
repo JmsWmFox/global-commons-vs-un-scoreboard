@@ -12,21 +12,24 @@ The primary audience is not formally confirmed. Working assumption: people coord
 
 ## Product Purpose
 
-The Global Commons vs The UN Scoreboard is a working record for comparing global-commons deliberations with UN votes, outcomes, and implementation signals. Success means a reader can understand the decision trail, add a record, and carry dates and contacts into follow-up work.
+The Global Commons vs The UN Scoreboard is an accountability ledger for comparing what named principles advise with what UN actors decide. Success means a reader can see alignment, opposition, partial alignment, or principled trade-offs; understand who benefited or bore costs and why; and inspect the attributed votes and source text behind each record.
 
 ## Positioning
 
-Its mechanism is a single local ledger that places Commons positions, UN vote or veto information, outcomes, impact, upcoming events, and organization contacts alongside one another. It is not an official UN publication.
+Its mechanism is a single local ledger that places principle references and advice beside Commons positions, attributed UN vote or veto information, decisions, impacts, rationale, and source text, with upcoming events and organization contacts alongside. It is not an official UN publication or an independent fact-checking service.
 
 ## Operating Context
 
-The app is a standalone browser-based tool. Users review and filter records by local, national, regional, or global tier; add decisions and events; set calendar reminders; and export records or contact cards. The current implementation stores user-created records in the browser.
+The app is a standalone browser-based tool. Users review and filter records by local, national, regional, or global tier; record the exact framework references they use without a preloaded principle catalog; compare advice with decisions; and enter decision-level categories, scores, trade-offs, beneficiaries, harms, actors, rationale, and evidence. They can add events, set calendar reminders, and export records or contact cards. User-created records are stored in the browser.
 
 ## Capabilities and Constraints
 
 - The app provides JSON and Markdown exports, per-event and selected-reminder ICS exports, vCards, and print-to-PDF.
 - The interface includes English, French, Spanish, Arabic, and Persian selection; Arabic and Persian use right-to-left layout.
 - There are no live data feeds, authenticated accounts, or official organizational integrations.
+- Scores are manual reviewer assessments from 0 to 100 and are recorded separately from an alignment category. Votes never calculate the score.
+- Overall and daily scores are equal-weight means of non-demo entries with a numeric score, assessed category, rationale, and evidence text, rounded to the nearest whole point. The daily window is the browser's local calendar date; if no eligible decisions exist that day, no daily score is shown.
+- Source text is user-entered and not independently verified. Aggregates disclose their basis. Synthetic sample records are visibly labeled and used only as a demo fallback; they are never mixed with real entries.
 - Seed decisions, events, and organization contacts are illustrative examples, not verified claims. Replace them with verified data before external use.
 
 ## Brand Commitments
@@ -40,6 +43,9 @@ The user supplied a single-file app sketch as a product and design reference. No
 ## Product Principles
 
 - Keep Commons and UN positions visible together.
+- Show the principles' advice beside the recorded decision, including named principles honored or traded off, beneficiaries, harms, actors, rationale, and sources.
+- Allow mixed outcomes; do not reduce every decision to a zero-sum verdict.
+- Keep score categories and scores explicit, manual, and separate from vote counts.
 - Make the record easy to update and portable between conversations.
 - Distinguish illustrative examples from verified information.
 - Keep controls and exports usable without an account or external service.

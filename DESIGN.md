@@ -2,7 +2,7 @@
 
 ## Surface
 
-The app is an operational dashboard for reviewing and updating a Commons-versus-UN decision ledger. It prioritizes an immediately scannable scoreboard and a comparison-first record, with the event calendar and organization contacts close at hand.
+The app is an accountability dashboard for comparing principle advice with UN decisions. The title and SCOREBOARD lead the page; reconciliation scores are prominent but explicitly qualified, and each ledger item pairs the advice with the decision before exposing the breakdown and evidence.
 
 ## Visual world
 
@@ -14,15 +14,17 @@ The app is an operational dashboard for reviewing and updating a Commons-versus-
 ## Layout
 
 - A narrow masthead carries identity, language, print, and reset controls.
-- The opening thesis and export actions lead directly to a four-measure scoreboard.
+- The product title, accountability thesis, and SCOREBOARD lead directly to overall and local-day reconciliation panels, followed by four supporting measures.
+- Each decision places “Principles advise” beside “UN actors decide”; the alignment category, optional evidence-qualified score, honored/traded-off principles, impacts, actor attribution, rationale, and source text follow.
 - The primary workspace pairs the deliberation ledger with the chronological event calendar and contact directory.
-- At tablet widths the introduction stacks; at mobile widths the content becomes a single column and score measures reduce to two columns.
+- At tablet widths the introduction stacks; at mobile widths the content becomes a single column, the advice/decision comparison and accountability breakdown reflow vertically, and score measures reduce to two columns.
 - Arabic and Persian switch the document to RTL while retaining familiar native control affordances.
 
 ## Components and states
 
 - Buttons share one border, corner, hover, pressed, disabled, and focus treatment. The brass primary action is reserved for adding a record or event.
-- Ledger entries use a compact tier/date line, decision title, note, and four aligned facts: Commons vote, UN vote/veto, UN outcome, and impact.
+- Ledger entries use a tier/date line and decision title, then a side-by-side advice/decision comparison and a labeled accountability breakdown. Missing details are marked as not recorded rather than inferred.
+- Aggregate score labels distinguish evidence-entered entries from synthetic demo data. The local-day panel shows no score when that date has no eligible decisions.
 - Tier filters expose the selected state through `aria-pressed` as well as color.
 - Add-record and schedule-event forms expand inline, validate through native form semantics, and report status through live regions.
 - Events are chronological, with a visible reminder checkbox and individual ICS action; the bulk calendar export enables only when an upcoming reminder is selected.
@@ -30,4 +32,4 @@ The app is an operational dashboard for reviewing and updating a Commons-versus-
 
 ## Accessibility and data integrity
 
-Semantic landmarks, a skip link, visible keyboard focus, readable body contrast, reduced-motion handling, live status messages, and print styles are built into the surface. Seed content is marked illustrative. No live UN or organization data is implied.
+Semantic landmarks, a skip link, visible keyboard focus, readable body contrast, reduced-motion handling, live status messages, and print styles are built into the surface. Seed content is visibly marked synthetic. No live UN or organization data is implied, and entered source text is not presented as independently verified.

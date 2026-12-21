@@ -7,11 +7,11 @@
   <meta name="description" content="A shared record of decisions, votes, and commitments affecting the global commons.">
   <title>The Global Commons vs The UN — Scoreboard</title>
   <!--
-  THESIS: Make the relationship between global-commons decisions and UN action legible; refuse a passive wall of metrics.
-  OWN-WORLD: UN-blue ink, cool slate divisions, and restrained brass for Commons choices; ledger lines carry the interface.
-  STORY: Compare positions, record a decision, then carry its dates and contacts into the next conversation.
-  FIRST VIEWPORT: A compact masthead and thesis lead directly into four scoreboard measures and the first ledger rows.
-  FORM: Operate-mode scorecard-led ledger, staged as a two-column record and calendar; manually chosen, concept seed unavailable.
+  THESIS: The Global Commons vs The UN is an accountability scoreboard: principles advise; UN actors decide.
+  OWN-WORLD: UN-blue ink, slate ledger rules, and brass emphasis frame each advice-versus-decision comparison.
+  STORY: See the score, inspect what was honored or traded off, and trace the decision to its actors and evidence.
+  FIRST VIEWPORT: The full product title leads; SCOREBOARD presents overall reconciliation, today's data status, and its formula before the vote ledger.
+  FORM: Operate-mode accountability ledger, with paired advice and decision records; manually chosen, concept seed unavailable.
   -->
   <style>
     :root {
@@ -161,7 +161,7 @@
     main {
       width: min(1240px, calc(100% - 64px));
       margin: 0 auto;
-      padding: 44px 0 64px;
+      padding: 34px 0 64px;
     }
 
     .intro {
@@ -169,25 +169,25 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 34px;
-      padding-bottom: 28px;
+      padding-bottom: 25px;
     }
 
     h1, h2, h3, p { margin-top: 0; }
     h1 {
-      max-width: 760px;
-      margin-bottom: 12px;
+      max-width: 1000px;
+      margin-bottom: 15px;
       color: var(--paper);
-      font-size: clamp(32px, 4vw, 46px);
-      line-height: 1.08;
-      letter-spacing: -.035em;
-      font-weight: 620;
+      font-size: clamp(42px, 5vw, 62px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+      font-weight: 680;
     }
 
     .intro-copy {
-      max-width: 66ch;
+      max-width: 74ch;
       margin-bottom: 0;
-      color: var(--muted);
-      font-size: 16px;
+      color: var(--text);
+      font-size: 18px;
     }
 
     .intro-actions {
@@ -199,10 +199,34 @@
     }
 
     .scoreboard {
-      padding: 20px 24px 23px;
-      border-top: 1px solid #537187;
+      padding: 21px 24px 22px;
+      border-top: 2px solid var(--brass);
       border-bottom: 1px solid var(--line);
       background: var(--ink-raised);
+    }
+
+    .scoreboard-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .scoreboard-heading h2 {
+      margin: 0;
+      color: var(--paper);
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 750;
+      letter-spacing: .055em;
+    }
+
+    .scoreboard-heading p {
+      max-width: 74ch;
+      margin: 8px 0 0;
+      color: var(--text);
+      font-size: 14px;
     }
 
     .section-heading {
@@ -245,9 +269,82 @@
       content: "";
     }
 
+    .reconciliation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reconciliation-card {
+      min-width: 0;
+      padding: 18px 22px 17px 0;
+    }
+
+    .reconciliation-card + .reconciliation-card {
+      padding-inline-start: 22px;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .reconciliation-card h3 {
+      margin: 0;
+      color: var(--paper);
+      font-size: 17px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    .reconciliation-value {
+      margin: 8px 0 4px;
+      color: var(--paper);
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 680;
+      letter-spacing: -.045em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reconciliation-value small {
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .reconciliation-note {
+      max-width: 62ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .score-source {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 2px 8px;
+      border: 1px solid #7d693f;
+      color: #f0d48e;
+      font-size: 10px;
+      font-weight: 720;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .score-method {
+      margin: 13px 0 16px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .score-method strong { color: var(--text); }
+
     .score-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-top: 15px;
+      border-top: 1px solid var(--line-soft);
     }
 
     .score {
@@ -264,13 +361,131 @@
       margin-bottom: 1px;
       color: var(--paper);
       font-variant-numeric: tabular-nums;
-      font-size: 29px;
+      font-size: 23px;
       line-height: 1.2;
       font-weight: 620;
       letter-spacing: -.035em;
     }
 
-    .score-label { color: var(--muted); font-size: 13px; }
+    .score-label { color: var(--muted); font-size: 12px; }
+
+    .record-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .record-status::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      content: "";
+    }
+
+    .record-status.demo { color: var(--brass); }
+    .record-status.assessed { color: var(--green); }
+    .record-status.unscored { color: var(--muted); }
+
+    .record-score {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 8px 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .record-score-value {
+      color: var(--paper);
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-score-value small {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .alignment-tag {
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 630;
+    }
+
+    .alignment-aligned { border-color: #46735f; color: var(--green); }
+    .alignment-partial { border-color: #806b3c; color: var(--brass); }
+    .alignment-opposed { border-color: #81514d; color: var(--coral); }
+    .alignment-tradeoff { border-color: #57778a; color: var(--blue); }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 12px 0 14px;
+    }
+
+    .comparison-side {
+      min-width: 0;
+      padding-top: 10px;
+      border-top: 2px solid #52758a;
+    }
+
+    .comparison-side.decision-side { border-top-color: var(--brass); }
+
+    .comparison-side h4 {
+      margin: 0 0 8px;
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 680;
+    }
+
+    .comparison-side p {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .comparison-side .fact-label { margin-top: 8px; }
+
+    .accountability-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .accountability-field { min-width: 0; }
+    .accountability-field.wide { grid-column: 1 / -1; }
+    .accountability-field h4 {
+      margin: 0 0 4px;
+      color: #b7c8d2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .accountability-field p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
     .workspace {
       display: grid;
@@ -377,13 +592,7 @@
 
     .record-summary { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 
-    .record-facts {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr 1fr minmax(76px, .62fr);
-      gap: 12px;
-      padding-top: 11px;
-      border-top: 1px solid var(--line-soft);
-    }
+    .score-source-real { border-color: #46735f; color: var(--green); }
 
     .fact-label {
       display: block;
@@ -526,7 +735,7 @@
 
     [dir="rtl"] .brand-mark svg { transform: scaleX(-1); }
     [dir="rtl"] .toolbar select { padding-right: 10px; padding-left: 30px; }
-    [dir="rtl"] .record-facts { direction: rtl; }
+    [dir="rtl"] .accountability-grid { direction: rtl; }
     [dir="rtl"] .filters { direction: rtl; }
 
     @media (max-width: 900px) {
@@ -549,17 +758,24 @@
       h1 { font-size: 34px; }
       .intro-copy { font-size: 14px; }
       .scoreboard { padding: 17px 15px 18px; }
+      .scoreboard-heading { flex-direction: column; gap: 11px; }
+      .scoreboard-heading h2 { font-size: 28px; }
+      .reconciliation-grid { grid-template-columns: 1fr; }
+      .reconciliation-card { padding: 15px 0; }
+      .reconciliation-card + .reconciliation-card { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid var(--line); }
+      .reconciliation-value { font-size: 44px; }
       .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 17px; }
       .score { min-height: 60px; padding: 0 12px; }
       .score:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
       .score:nth-child(even) { padding-inline-end: 0; }
       .score-value { font-size: 25px; }
+      .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
       .section-heading { align-items: flex-start; }
       .workspace { grid-template-columns: 1fr; gap: 36px; margin-top: 32px; }
       .side-panel { display: contents; }
       .side-panel > section + section { margin-top: 0; }
-      .record-facts { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .record-facts > :last-child { grid-column: auto; }
+      .comparison-grid, .accountability-grid { grid-template-columns: 1fr; gap: 12px; }
+      .accountability-field.wide { grid-column: auto; }
       .panel-heading { align-items: flex-start; }
       .panel-heading .button { padding: 6px 9px; white-space: nowrap; }
       .inline-form { padding: 14px; }
@@ -634,8 +850,8 @@
   <main id="main-content">
     <section class="intro" aria-labelledby="page-title">
       <div>
-        <h1 id="page-title" data-i18n="headline">A living ledger for the places we share.</h1>
-        <p class="intro-copy" data-i18n="intro">Follow how global commons proposals move through deliberation, UN votes, and real-world commitments. Keep the record useful between summits.</p>
+        <h1 id="page-title" data-i18n="productTitle">The Global Commons vs The UN</h1>
+        <p class="intro-copy" data-i18n="accountabilityIntro">Principles advise. UN actors decide. This scoreboard shows what aligned, what was opposed, what was traded off, and why.</p>
       </div>
       <div class="intro-actions" aria-label="Export records">
         <button class="button" type="button" id="export-json" data-i18n="exportJson">Export JSON</button>
@@ -644,15 +860,34 @@
     </section>
 
     <section class="scoreboard" aria-labelledby="scoreboard-title">
-      <div class="section-heading">
+      <div class="scoreboard-heading">
         <div>
-          <h2 id="scoreboard-title" data-i18n="scoreboard">Scoreboard</h2>
-          <p data-i18n="scoreboardHint">A concise view of the current record</p>
+          <h2 id="scoreboard-title" data-i18n="scoreboard">SCOREBOARD</h2>
+          <p data-i18n="scoreboardHint">Principle advice beside UN decisions — with alignment, opposition, and trade-offs made visible.</p>
         </div>
-        <span class="sample-label" data-i18n="sampleData">Illustrative sample data</span>
+        <span class="sample-label" data-i18n="sampleData">DEMO DATA — NOT AN OFFICIAL ASSESSMENT</span>
       </div>
+      <div class="reconciliation-grid" aria-live="polite">
+        <article class="reconciliation-card">
+          <div class="section-heading">
+            <h3 data-i18n="overallReconciliation">Overall reconciliation</h3>
+            <span class="score-source" id="score-overall-source">DEMO ONLY</span>
+          </div>
+          <div class="reconciliation-value"><span id="score-overall-value">—</span><small data-i18n="outOf100">/ 100</small></div>
+          <p class="reconciliation-note" id="score-overall-note"></p>
+        </article>
+        <article class="reconciliation-card">
+          <div class="section-heading">
+            <h3 data-i18n="dailyReconciliation">Today's reconciliation</h3>
+            <span class="score-source" id="score-daily-date"></span>
+          </div>
+          <div class="reconciliation-value"><span id="score-daily-value">—</span><small data-i18n="outOf100">/ 100</small></div>
+          <p class="reconciliation-note" id="score-daily-note"></p>
+        </article>
+      </div>
+      <p class="score-method"><strong data-i18n="howScoresWork">How scores work:</strong> <span data-i18n="scoreMethod">Each decision receives a manual 0–100 alignment score and a separate category. Overall and daily scores are equal-weight means of evidence-referenced, non-demo entries, rounded to the nearest whole point. Votes do not automatically determine a score; sources are not independently verified.</span></p>
       <div class="score-grid" aria-live="polite">
-        <div class="score"><span class="score-value" id="score-records">0</span><span class="score-label" data-i18n="trackedRecords">Tracked records</span></div>
+        <div class="score"><span class="score-value" id="score-records">0</span><span class="score-label" data-i18n="trackedRecords">Decisions tracked</span></div>
         <div class="score"><span class="score-value" id="score-global">0</span><span class="score-label" data-i18n="globalDecisions">Global decisions</span></div>
         <div class="score"><span class="score-value" id="score-events">0</span><span class="score-label" data-i18n="upcomingEvents">Upcoming events</span></div>
         <div class="score"><span class="score-value" id="score-contacts">0</span><span class="score-label" data-i18n="organizations">Organizations</span></div>
@@ -672,11 +907,11 @@
         </div>
 
         <form class="inline-form" id="entry-form" hidden>
-          <h3 data-i18n="newRecord">New ledger record</h3>
+          <h3 data-i18n="newRecord">New accountability record</h3>
           <div class="form-grid">
             <div class="field field-wide">
-              <label for="entry-title" data-i18n="proposal">Proposal or decision</label>
-              <input id="entry-title" name="title" required maxlength="120" placeholder="e.g. Shared ocean monitoring">
+              <label for="entry-title" data-i18n="decisionTitle">Decision or proposal title</label>
+              <input id="entry-title" name="title" required maxlength="120" placeholder="Name the specific decision">
             </div>
             <div class="field">
               <label for="entry-date" data-i18n="date">Date</label>
@@ -691,33 +926,72 @@
                 <option value="Global" data-i18n="global">Global</option>
               </select>
             </div>
-            <div class="field">
-              <label for="entry-commons" data-i18n="commonsVote">Commons vote</label>
-              <input id="entry-commons" name="commonsVote" required maxlength="60" placeholder="e.g. 18 yes · 3 no · 2 abstain">
-            </div>
-            <div class="field">
-              <label for="entry-un" data-i18n="unOutcome">UN outcome</label>
-              <input id="entry-un" name="unOutcome" required maxlength="90" placeholder="e.g. Resolution adopted">
-            </div>
-            <div class="field">
-              <label for="entry-un-vote" data-i18n="unVote">UN vote / veto</label>
-              <input id="entry-un-vote" name="unVote" required maxlength="90" placeholder="e.g. 146 yes · no veto recorded">
-            </div>
-            <div class="field">
-              <label for="entry-impact" data-i18n="impact">Impact</label>
-              <select id="entry-impact" name="impact">
-                <option value="High" data-i18n="high">High</option>
-                <option value="Moderate" data-i18n="moderate">Moderate</option>
-                <option value="Emerging" data-i18n="emerging">Emerging</option>
-              </select>
+            <div class="field field-wide">
+              <label for="entry-principle-refs" data-i18n="principleReferences">Named principles / framework references</label>
+              <textarea id="entry-principle-refs" name="principleRefs" maxlength="800" placeholder="Use the exact names and sections from your framework; no principle catalog is preloaded."></textarea>
             </div>
             <div class="field field-wide">
-              <label for="entry-summary" data-i18n="note">Note / implementation signal</label>
-              <textarea id="entry-summary" name="summary" maxlength="280" placeholder="What changed, and what should be watched next?"></textarea>
+              <label for="entry-advice" data-i18n="principleAdvice">What did the principles advise?</label>
+              <textarea id="entry-advice" name="principleAdvice" required maxlength="1200" placeholder="Summarize the advice and connect it to the cited principle."></textarea>
+            </div>
+            <div class="field">
+              <label for="entry-commons" data-i18n="commonsVote">Commons advice / tally</label>
+              <input id="entry-commons" name="commonsVote" required maxlength="160" placeholder="For / against / abstain, or state no vote was held">
+            </div>
+            <div class="field">
+              <label for="entry-un-vote" data-i18n="unVote">UN member vote / veto</label>
+              <input id="entry-un-vote" name="unVote" required maxlength="240" placeholder="Attribute for / against / abstain totals and vetoes">
+            </div>
+            <div class="field field-wide">
+              <label for="entry-un" data-i18n="unOutcome">What did UN actors decide?</label>
+              <textarea id="entry-un" name="unOutcome" required maxlength="1200" placeholder="Record the decision, resolution, deferral, or rejection—not only its label."></textarea>
+            </div>
+            <div class="field">
+              <label for="entry-alignment" data-i18n="alignmentCategory">Alignment category</label>
+              <select id="entry-alignment" name="alignmentType">
+                <option value="unassessed" data-i18n="unassessed">Not assessed</option>
+                <option value="aligned" data-i18n="aligned">Aligned</option>
+                <option value="partial" data-i18n="partial">Partially aligned</option>
+                <option value="opposed" data-i18n="opposed">Opposed</option>
+                <option value="tradeoff" data-i18n="tradeoff">Mixed / principled trade-off</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="entry-score" data-i18n="alignmentScore">Reconciliation score (optional)</label>
+              <input id="entry-score" name="alignmentScore" type="number" min="0" max="100" step="1" placeholder="0–100">
+            </div>
+            <div class="field">
+              <label for="entry-honored" data-i18n="honored">Principles honored</label>
+              <textarea id="entry-honored" name="principlesHonored" maxlength="800" placeholder="Name each principle and the evidence for honoring it."></textarea>
+            </div>
+            <div class="field">
+              <label for="entry-traded" data-i18n="tradedOff">Principles traded off</label>
+              <textarea id="entry-traded" name="principlesTradedOff" maxlength="800" placeholder="Name the principle, trade-off, and stated justification."></textarea>
+            </div>
+            <div class="field">
+              <label for="entry-beneficiaries" data-i18n="beneficiaries">Who benefits?</label>
+              <textarea id="entry-beneficiaries" name="beneficiaries" maxlength="600"></textarea>
+            </div>
+            <div class="field">
+              <label for="entry-harms" data-i18n="harms">Who bears harms or burdens?</label>
+              <textarea id="entry-harms" name="harms" maxlength="600"></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="entry-actors" data-i18n="actorAttribution">Members, UN bodies, organizations, and recorded positions</label>
+              <textarea id="entry-actors" name="actorAttributions" maxlength="1200" placeholder="One actor per line: name · role · vote/action · source"></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="entry-rationale" data-i18n="rationale">Why did the decision align or differ?</label>
+              <textarea id="entry-rationale" name="rationale" maxlength="1200" placeholder="Explain what aligned, what diverged, and any mixed outcomes."></textarea>
+            </div>
+            <div class="field field-wide">
+              <label for="entry-evidence" data-i18n="evidence">Sources / evidence</label>
+              <textarea id="entry-evidence" name="evidence" maxlength="1600" placeholder="Add source title, URL, document section, or vote record."></textarea>
             </div>
           </div>
+          <p class="form-message" data-i18n="scoreEvidenceRule">A score counts toward reconciliation only when rationale and source/evidence are provided. Unscored entries remain visible but are excluded.</p>
           <div class="form-actions">
-            <button class="button button-primary" type="submit" data-i18n="saveRecord">Save record</button>
+            <button class="button button-primary" type="submit" data-i18n="saveRecord">Save accountability record</button>
             <button class="button" type="button" id="cancel-entry" data-i18n="cancel">Cancel</button>
           </div>
           <p class="form-message" id="entry-message" role="status" aria-live="polite"></p>
@@ -799,17 +1073,39 @@
       const STORAGE_KEY = "global-commons-scoreboard-v1";
       const translations = {
         en: {
-          skip: "Skip to content", brand: "The Global Commons vs The UN", languageLabel: "Language",
+          skip: "Skip to content", brand: "The Global Commons vs The UN", productTitle: "The Global Commons vs The UN", languageLabel: "Language",
+          accountabilityIntro: "Principles advise. UN actors decide. This scoreboard shows what aligned, what was opposed, what was traded off, and why.",
           print: "Print / PDF", printPdf: "Print / Save PDF", reset: "Reset", headline: "A living ledger for the places we share.",
           intro: "Follow how global commons proposals move through deliberation, UN votes, and real-world commitments. Keep the record useful between summits.",
-          exportJson: "Export JSON", exportMarkdown: "Export Markdown", scoreboard: "Scoreboard", scoreboardHint: "A concise view of the current record",
-          sampleData: "Illustrative sample data", trackedRecords: "Tracked records", globalDecisions: "Global decisions",
+          exportJson: "Export JSON", exportMarkdown: "Export Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Principles advise; UN actors decide. Compare guidance, votes, decisions, and consequences.",
+          sampleData: "DEMO DATA — NOT AN OFFICIAL ASSESSMENT", trackedRecords: "Decisions tracked", globalDecisions: "Global decisions",
+          overallReconciliation: "Overall reconciliation", dailyReconciliation: "Today's reconciliation", outOf100: "/ 100",
+          howScoresWork: "How scores work:", scoreMethod: "A reviewer enters a 0–100 alignment score and a separate category. Scores include only non-demo decisions with a numeric score, rationale, and evidence text. Overall and daily figures are equal-weight means rounded to the nearest whole point; the daily window is the browser's local calendar date. Vote totals do not calculate the score, and sources are not independently verified.",
+          scoreSourceDemo: "DEMO ONLY", scoreSourceEvidence: "SCORE BASIS ENTERED",
+          demoOverallNote: "DEMO ONLY — equal-weight mean of {count} synthetic scenarios. This is not an assessment of actual UN performance.",
+          realOverallNote: "Equal-weight mean of {count} non-demo decisions with a score, rationale, and evidence field. Sources are not independently verified.",
+          noOverallScore: "No evidence-referenced score yet. Add a score, rationale, and source to create a real aggregate.",
+          dailyNoDecisions: "No decisions recorded for {date}; daily score unavailable.",
+          dailyUnscored: "{count} decision(s) recorded for {date}, but none has a score, rationale, and evidence yet.",
+          dailyScoredNote: "Equal-weight mean of {count} evidence-referenced, non-demo decisions dated {date}.",
+          evidenceFieldRequired: "A decision needs both rationale and source/evidence text before its score counts toward reconciliation.",
+          noScore: "Not scored", demoScenario: "DEMO SCENARIO", principlesAdvise: "Principles advise",
+          actorsDecide: "UN actors decide", principleReferences: "Named principles / framework references",
+          principleAdvice: "What did the principles advise?", alignmentCategory: "Alignment category",
+          alignmentScore: "Reconciliation score (optional)", unassessed: "Not assessed",
+          aligned: "Aligned", partial: "Partially aligned", opposed: "Opposed", tradeoff: "Mixed / principled trade-off",
+          honored: "Principles honored", tradedOff: "Principles traded off", beneficiaries: "Who benefits?",
+          harms: "Who bears harms or burdens?", actorAttribution: "Members, UN bodies, organizations, and recorded positions",
+          rationale: "Why did the decision align or differ?", evidence: "Sources / evidence",
+          scoreEvidenceRule: "A score counts toward reconciliation only when rationale and source/evidence text are provided. Unscored entries remain visible but are excluded.",
+          noDetails: "Not recorded.", demoDataNotice: "DEMO ONLY — synthetic fields and scores; no factual finding is asserted.",
+          scoreNeedsEvidence: "Choose an alignment category and add a rationale plus source/evidence, or clear the score to save this record unscored.",
           upcomingEvents: "Upcoming events", organizations: "Organizations", ledger: "Deliberation ledger",
           ledgerHint: "Compare Commons positions with UN outcomes, then record what changes.", addRecord: "Add record",
-          newRecord: "New ledger record", proposal: "Proposal or decision", date: "Date", tier: "Tier", local: "Local",
-          national: "National", regional: "Regional", global: "Global",           commonsVote: "Commons vote", unOutcome: "UN outcome", unVote: "UN vote / veto",
+          newRecord: "New accountability record", proposal: "Proposal or decision", decisionTitle: "Decision or proposal title", date: "Date", tier: "Tier", local: "Local",
+          national: "National", regional: "Regional", global: "Global", commonsVote: "Commons advice / tally", unOutcome: "UN decision", unVote: "UN member vote / veto",
           impact: "Impact", high: "High", moderate: "Moderate", emerging: "Emerging", note: "Note / implementation signal",
-          saveRecord: "Save record", cancel: "Cancel", allTiers: "All tiers", filterRecords: "Filter records by tier",
+          saveRecord: "Save accountability record", cancel: "Cancel", allTiers: "All tiers", filterRecords: "Filter records by tier",
           calendar: "Event calendar", calendarHint: "Upcoming dates and reminders", addEvent: "Add event",
           calendarExport: "Calendar", exportReminders: "Export reminders (.ics)", scheduleEvent: "Schedule an event",
           eventName: "Event name", dateAndTime: "Date and time", location: "Location / link", eventNote: "Purpose",
@@ -830,14 +1126,14 @@
           skip: "Aller au contenu", brand: "Les biens communs mondiaux vs l’ONU", languageLabel: "Langue",
           print: "Imprimer / PDF", printPdf: "Imprimer / enregistrer en PDF", reset: "Réinitialiser", headline: "Un registre vivant pour les lieux que nous partageons.",
           intro: "Suivez les propositions concernant les biens communs, des délibérations aux votes de l’ONU et aux engagements concrets.",
-          exportJson: "Exporter JSON", exportMarkdown: "Exporter Markdown", scoreboard: "Tableau de bord", scoreboardHint: "Vue synthétique du registre",
-          sampleData: "Données d’exemple", trackedRecords: "Dossiers suivis", globalDecisions: "Décisions mondiales",
+          exportJson: "Exporter JSON", exportMarkdown: "Exporter Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Les principes conseillent ; les acteurs de l’ONU décident. Comparez conseils, votes, décisions et conséquences.",
+          sampleData: "DÉMO — PAS UNE ÉVALUATION OFFICIELLE", trackedRecords: "Décisions suivies", globalDecisions: "Décisions mondiales",
           upcomingEvents: "Événements à venir", organizations: "Organisations", ledger: "Registre des délibérations",
           ledgerHint: "Comparez les positions des biens communs aux résultats de l’ONU.", addRecord: "Ajouter un dossier",
-          newRecord: "Nouveau dossier", proposal: "Proposition ou décision", date: "Date", tier: "Échelon", local: "Local",
-          national: "National", regional: "Régional", global: "Mondial",           commonsVote: "Vote des biens communs", unOutcome: "Résultat ONU", unVote: "Vote / veto ONU",
+          newRecord: "Nouveau dossier de responsabilité", proposal: "Proposition ou décision", decisionTitle: "Titre de la décision ou proposition", date: "Date", tier: "Échelon", local: "Local",
+          national: "National", regional: "Régional", global: "Mondial", commonsVote: "Conseil / décompte des biens communs", unOutcome: "Décision de l’ONU", unVote: "Vote / veto des membres de l’ONU",
           impact: "Impact", high: "Élevé", moderate: "Modéré", emerging: "Émergent", note: "Note / signal de mise en œuvre",
-          saveRecord: "Enregistrer", cancel: "Annuler", allTiers: "Tous les échelons", filterRecords: "Filtrer par échelon",
+          saveRecord: "Enregistrer le dossier", cancel: "Annuler", allTiers: "Tous les échelons", filterRecords: "Filtrer par échelon",
           calendar: "Calendrier", calendarHint: "Dates et rappels à venir", addEvent: "Ajouter un événement",
           calendarExport: "Calendrier", exportReminders: "Exporter les rappels (.ics)", scheduleEvent: "Planifier un événement",
           eventName: "Nom de l’événement", dateAndTime: "Date et heure", location: "Lieu / lien", eventNote: "Objet",
@@ -852,20 +1148,42 @@
           resetConfirm: "Rétablir les exemples initiaux ? Vos modifications enregistrées seront supprimées.",
           resetDone: "Le registre d’exemple a été rétabli.", reminderExported: "Rappels téléchargés.",
           filterAnnounce: "{count} dossiers affichés pour {tier}.", schedule: "Planifier", sampleRecord: "Exemple illustratif",
-          exportReminders: "Exporter les rappels (.ics)", alertReset: "Rétablir les exemples"
+          exportReminders: "Exporter les rappels (.ics)", alertReset: "Rétablir les exemples",
+          productTitle: "The Global Commons vs The UN", accountabilityIntro: "Les principes conseillent. Les acteurs de l’ONU décident. Le tableau montre les alignements, oppositions, compromis et leurs raisons.",
+          overallReconciliation: "Réconciliation globale", dailyReconciliation: "Réconciliation du jour", outOf100: "/ 100",
+          howScoresWork: "Calcul des scores :", scoreMethod: "Un évaluateur saisit un score d’alignement de 0 à 100 et une catégorie distincte. Seules les décisions non démo avec score, justification et texte de source sont incluses. Les moyennes globale et quotidienne pondèrent chaque dossier également et sont arrondies. Le jour suit la date locale du navigateur. Les votes ne calculent pas le score ; les sources ne sont pas vérifiées indépendamment.",
+          scoreSourceDemo: "DÉMO UNIQUEMENT", scoreSourceEvidence: "BASE DU SCORE SAISIE",
+          demoOverallNote: "DÉMO UNIQUEMENT — moyenne égale de {count} scénarios synthétiques ; ce n’est pas une évaluation réelle de l’ONU.",
+          realOverallNote: "Moyenne égale de {count} décisions non démo avec score, justification et source. Sources non vérifiées indépendamment.",
+          noOverallScore: "Aucun score avec source pour l’instant. Ajoutez un score, une justification et une source.",
+          dailyNoDecisions: "Aucune décision enregistrée le {date} ; score quotidien indisponible.",
+          dailyUnscored: "{count} décision(s) enregistrée(s) le {date}, mais sans score, justification et source réunis.",
+          dailyScoredNote: "Moyenne égale de {count} décisions non démo avec source datées du {date}.",
+          evidenceFieldRequired: "Un évaluateur saisit un score d’alignement de 0 à 100 et une catégorie distincte.",
+          noScore: "Non évalué", demoScenario: "SCÉNARIO DÉMO", principlesAdvise: "Les principes conseillent",
+          actorsDecide: "Les acteurs de l’ONU décident", principleReferences: "Principes nommés / références du cadre",
+          principleAdvice: "Que conseillaient les principes ?", alignmentCategory: "Catégorie d’alignement",
+          alignmentScore: "Score de réconciliation (facultatif)", unassessed: "Non évalué", aligned: "Aligné",
+          partial: "Partiellement aligné", opposed: "Opposé", tradeoff: "Mixte / compromis de principe",
+          honored: "Principes respectés", tradedOff: "Principes compromis", beneficiaries: "Qui en bénéficie ?",
+          harms: "Qui subit les préjudices ou charges ?", actorAttribution: "Membres, organes de l’ONU, organisations et positions",
+          rationale: "Pourquoi la décision s’aligne-t-elle ou diverge-t-elle ?", evidence: "Sources / éléments probants",
+          scoreEvidenceRule: "Un score ne compte que si une justification et une source sont fournies. Les dossiers non évalués restent visibles mais sont exclus.",
+          noDetails: "Non renseigné.", demoDataNotice: "DÉMO UNIQUEMENT — champs et scores synthétiques ; aucune conclusion factuelle n’est affirmée.",
+          scoreNeedsEvidence: "Choisissez une catégorie et ajoutez une justification et une source, ou effacez le score pour enregistrer sans évaluation."
         },
         es: {
           skip: "Ir al contenido", brand: "Los bienes comunes globales vs. la ONU", languageLabel: "Idioma",
           print: "Imprimir / PDF", printPdf: "Imprimir / guardar PDF", reset: "Restablecer", headline: "Un registro vivo de los lugares que compartimos.",
           intro: "Sigue las propuestas sobre los bienes comunes desde la deliberación y las votaciones de la ONU hasta los compromisos concretos.",
-          exportJson: "Exportar JSON", exportMarkdown: "Exportar Markdown", scoreboard: "Marcador", scoreboardHint: "Resumen del registro actual",
-          sampleData: "Datos de ejemplo", trackedRecords: "Registros", globalDecisions: "Decisiones globales",
+          exportJson: "Exportar JSON", exportMarkdown: "Exportar Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "Los principios aconsejan; los actores de la ONU deciden. Compara orientación, votos, decisiones y consecuencias.",
+          sampleData: "DEMOSTRACIÓN — NO ES UNA EVALUACIÓN OFICIAL", trackedRecords: "Decisiones registradas", globalDecisions: "Decisiones globales",
           upcomingEvents: "Próximos eventos", organizations: "Organizaciones", ledger: "Registro de deliberaciones",
           ledgerHint: "Compara las posiciones de los bienes comunes con los resultados de la ONU.", addRecord: "Añadir registro",
-          newRecord: "Nuevo registro", proposal: "Propuesta o decisión", date: "Fecha", tier: "Nivel", local: "Local",
-          national: "Nacional", regional: "Regional", global: "Global",           commonsVote: "Voto de los bienes comunes", unOutcome: "Resultado ONU", unVote: "Voto / veto ONU",
+          newRecord: "Nuevo registro de rendición de cuentas", proposal: "Propuesta o decisión", decisionTitle: "Título de la decisión o propuesta", date: "Fecha", tier: "Nivel", local: "Local",
+          national: "Nacional", regional: "Regional", global: "Global", commonsVote: "Consejo / recuento de los bienes comunes", unOutcome: "Decisión de la ONU", unVote: "Voto / veto de miembros de la ONU",
           impact: "Impacto", high: "Alto", moderate: "Moderado", emerging: "Emergente", note: "Nota / señal de aplicación",
-          saveRecord: "Guardar registro", cancel: "Cancelar", allTiers: "Todos los niveles", filterRecords: "Filtrar por nivel",
+          saveRecord: "Guardar registro de rendición de cuentas", cancel: "Cancelar", allTiers: "Todos los niveles", filterRecords: "Filtrar por nivel",
           calendar: "Calendario", calendarHint: "Próximas fechas y recordatorios", addEvent: "Añadir evento",
           calendarExport: "Calendario", exportReminders: "Exportar recordatorios (.ics)", scheduleEvent: "Programar evento",
           eventName: "Nombre del evento", dateAndTime: "Fecha y hora", location: "Lugar / enlace", eventNote: "Objetivo",
@@ -879,18 +1197,40 @@
           eventSaved: "Evento añadido al calendario.", saveFailed: "El navegador no pudo guardar el cambio. Exporta tus datos para conservar una copia.",
           resetConfirm: "¿Restablecer los datos de ejemplo? Se eliminarán los cambios guardados.",
           resetDone: "Se restauró el registro de ejemplo.", reminderExported: "Recordatorios descargados.",
-          filterAnnounce: "Se muestran {count} registros para {tier}.", schedule: "Programar", sampleRecord: "Ejemplo ilustrativo"
+          filterAnnounce: "Se muestran {count} registros para {tier}.", schedule: "Programar", sampleRecord: "Ejemplo ilustrativo",
+          productTitle: "The Global Commons vs The UN", accountabilityIntro: "Los principios aconsejan. Los actores de la ONU deciden. El marcador muestra alineación, oposición, concesiones y sus razones.",
+          overallReconciliation: "Reconciliación general", dailyReconciliation: "Reconciliación de hoy", outOf100: "/ 100",
+          howScoresWork: "Cómo se calculan:", scoreMethod: "Un evaluador asigna manualmente un puntaje de alineación de 0 a 100 y una categoría distinta. Solo cuentan decisiones no demostrativas con puntaje, justificación y texto de evidencia. Las medias general y diaria ponderan cada decisión por igual y se redondean. El día usa la fecha local del navegador. Los votos no calculan el puntaje; las fuentes no se verifican de forma independiente.",
+          scoreSourceDemo: "SOLO DEMO", scoreSourceEvidence: "BASE DEL PUNTAJE INTRODUCIDA",
+          demoOverallNote: "SOLO DEMO — media ponderada por igual de {count} escenarios sintéticos; no evalúa el desempeño real de la ONU.",
+          realOverallNote: "Media por igual de {count} decisiones no demo con puntaje, justificación y evidencia. Fuentes sin verificación independiente.",
+          noOverallScore: "Aún no hay puntajes con evidencia. Añade puntaje, justificación y fuente.",
+          dailyNoDecisions: "No hay decisiones registradas el {date}; no hay puntaje diario.",
+          dailyUnscored: "Hay {count} decisión(es) del {date}, pero ninguna tiene puntaje, justificación y evidencia.",
+          dailyScoredNote: "Media por igual de {count} decisiones no demo con evidencia fechadas el {date}.",
+          evidenceFieldRequired: "El evaluador asigna manualmente un puntaje de alineación de 0 a 100 y una categoría distinta.",
+          noScore: "Sin evaluar", demoScenario: "ESCENARIO DEMO", principlesAdvise: "Los principios aconsejan",
+          actorsDecide: "Los actores de la ONU deciden", principleReferences: "Principios nombrados / referencias del marco",
+          principleAdvice: "¿Qué aconsejaban los principios?", alignmentCategory: "Categoría de alineación",
+          alignmentScore: "Puntaje de reconciliación (opcional)", unassessed: "Sin evaluar", aligned: "Alineado",
+          partial: "Parcialmente alineado", opposed: "En oposición", tradeoff: "Mixto / concesión de principios",
+          honored: "Principios respetados", tradedOff: "Principios sacrificados o negociados", beneficiaries: "¿Quién se beneficia?",
+          harms: "¿Quién soporta daños o cargas?", actorAttribution: "Miembros, órganos de la ONU, organizaciones y posiciones",
+          rationale: "¿Por qué coincide o difiere la decisión?", evidence: "Fuentes / evidencia",
+          scoreEvidenceRule: "El puntaje solo cuenta si incluye justificación y evidencia. Los registros sin puntaje siguen visibles, pero se excluyen.",
+          noDetails: "Sin registrar.", demoDataNotice: "SOLO DEMO — campos y puntajes sintéticos; no se afirma ningún hallazgo factual.",
+          scoreNeedsEvidence: "Elige una categoría y añade justificación y fuente/evidencia, o borra el puntaje para guardar sin evaluar."
         },
         ar: {
           skip: "انتقل إلى المحتوى", brand: "المشاعات العالمية والأمم المتحدة", languageLabel: "اللغة",
           print: "طباعة / PDF", printPdf: "طباعة / حفظ PDF", reset: "إعادة ضبط", headline: "سجل حيّ للأماكن التي نتشاركها.",
           intro: "تابع مقترحات المشاعات العالمية عبر المداولات وتصويت الأمم المتحدة والالتزامات العملية.",
-          exportJson: "تصدير JSON", exportMarkdown: "تصدير Markdown", scoreboard: "لوحة النتائج", scoreboardHint: "عرض موجز للسجل الحالي",
-          sampleData: "بيانات توضيحية", trackedRecords: "السجلات المتابعة", globalDecisions: "القرارات العالمية",
+          exportJson: "تصدير JSON", exportMarkdown: "تصدير Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "المبادئ ترشد؛ وفاعلو الأمم المتحدة يقررون. قارن الإرشاد والتصويت والقرار والآثار.",
+          sampleData: "بيانات تجريبية — ليست تقييماً رسمياً", trackedRecords: "القرارات المسجلة", globalDecisions: "القرارات العالمية",
           upcomingEvents: "الفعاليات القادمة", organizations: "المنظمات", ledger: "سجل المداولات",
           ledgerHint: "قارن مواقف المشاعات بنتائج الأمم المتحدة.", addRecord: "إضافة سجل", newRecord: "سجل جديد",
-          proposal: "المقترح أو القرار", date: "التاريخ", tier: "المستوى", local: "محلي", national: "وطني",
-          regional: "إقليمي", global: "عالمي",           commonsVote: "تصويت المشاعات", unOutcome: "نتيجة الأمم المتحدة", unVote: "تصويت / حق نقض الأمم المتحدة",
+          proposal: "المقترح أو القرار", decisionTitle: "عنوان القرار أو المقترح", date: "التاريخ", tier: "المستوى", local: "محلي", national: "وطني",
+          regional: "إقليمي", global: "عالمي", commonsVote: "إرشاد / حصيلة المشاعات", unOutcome: "قرار الأمم المتحدة", unVote: "تصويت / نقض أعضاء الأمم المتحدة",
           impact: "الأثر", high: "مرتفع", moderate: "متوسط", emerging: "ناشئ", note: "ملاحظة / إشارة تنفيذ",
           saveRecord: "حفظ السجل", cancel: "إلغاء", allTiers: "جميع المستويات", filterRecords: "تصفية حسب المستوى",
           calendar: "تقويم الفعاليات", calendarHint: "المواعيد والتذكيرات القادمة", addEvent: "إضافة فعالية",
@@ -906,20 +1246,42 @@
           eventSaved: "أُضيفت الفعالية إلى التقويم.", saveFailed: "تعذّر على المتصفح حفظ التغيير. صدّر بياناتك للاحتفاظ بنسخة.",
           resetConfirm: "هل تريد إعادة السجل إلى البيانات التوضيحية الأصلية؟ ستُحذف التغييرات المحفوظة.",
           resetDone: "تمت استعادة السجل التوضيحي.", reminderExported: "تم تنزيل تذكيرات التقويم.",
-          filterAnnounce: "عرض {count} من السجلات للمستوى {tier}.", schedule: "جدولة", sampleRecord: "مثال توضيحي"
+          filterAnnounce: "عرض {count} من السجلات للمستوى {tier}.", schedule: "جدولة", sampleRecord: "مثال توضيحي",
+          productTitle: "The Global Commons vs The UN", accountabilityIntro: "المبادئ ترشد. فاعلو الأمم المتحدة يقررون. تعرض اللوحة التوافق والمعارضة والمقايضات وأسبابها.",
+          overallReconciliation: "التوافق الإجمالي", dailyReconciliation: "توافق اليوم", outOf100: "/ 100",
+          howScoresWork: "طريقة احتساب الدرجات:", scoreMethod: "يدخل المراجع درجة توافق يدوية من 0 إلى 100 وفئة منفصلة. تُحتسب القرارات غير التجريبية فقط إذا تضمنت درجة وتعليلاً ونصاً للمصدر أو الدليل. المتوسطان الإجمالي واليومي متساويا الأوزان ويُقرّبان لأقرب عدد صحيح. اليوم بحسب التاريخ المحلي للمتصفح. لا تُستنتج الدرجة من حصيلة التصويت، ولا تُتحقق المصادر بصورة مستقلة.",
+          scoreSourceDemo: "تجريبي فقط", scoreSourceEvidence: "أُدخل أساس التقييم",
+          demoOverallNote: "تجريبي فقط — متوسط متساوي الأوزان لـ {count} سيناريوهات مصطنعة، وليس تقييماً لأداء الأمم المتحدة الفعلي.",
+          realOverallNote: "متوسط متساوي الأوزان لـ {count} قرارات غير تجريبية تتضمن درجة وتعليلاً ومصدراً. لم تُتحقق المصادر بصورة مستقلة.",
+          noOverallScore: "لا توجد درجة موثقة بمصدر بعد. أضف درجة وتعليلاً ومصدراً لإنشاء المتوسط.",
+          dailyNoDecisions: "لا توجد قرارات مسجلة في {date}؛ درجة اليوم غير متاحة.",
+          dailyUnscored: "سُجلت {count} قرارات في {date}، لكن لا يتضمن أي منها درجة وتعليلاً ودليلاً معاً.",
+          dailyScoredNote: "متوسط متساوي الأوزان لـ {count} قرارات غير تجريبية موثقة بتاريخ {date}.",
+          evidenceFieldRequired: "يدخل المراجع درجة توافق يدوية من 0 إلى 100 وفئة منفصلة.",
+          noScore: "غير مُقيّم", demoScenario: "سيناريو تجريبي", principlesAdvise: "إرشاد المبادئ",
+          actorsDecide: "قرار فاعلي الأمم المتحدة", principleReferences: "المبادئ المسماة / مراجع الإطار",
+          principleAdvice: "ما الذي أوصت به المبادئ؟", alignmentCategory: "فئة التوافق",
+          alignmentScore: "درجة التوافق (اختيارية)", unassessed: "غير مُقيّم", aligned: "متوافق",
+          partial: "متوافق جزئياً", opposed: "معارض", tradeoff: "مختلط / مقايضة مبدئية",
+          honored: "المبادئ التي روعيت", tradedOff: "المبادئ التي تمت مقايضتها", beneficiaries: "من المستفيد؟",
+          harms: "من يتحمل الضرر أو الأعباء؟", actorAttribution: "الأعضاء وهيئات الأمم المتحدة والمنظمات والمواقف المسجلة",
+          rationale: "لماذا توافق القرار أو اختلف؟", evidence: "المصادر / الأدلة",
+          scoreEvidenceRule: "لا تُحتسب الدرجة إلا مع تعليل ونص للمصدر أو الدليل. تبقى السجلات غير المقيمة ظاهرة لكنها لا تدخل المتوسط.",
+          noDetails: "غير مسجل.", demoDataNotice: "تجريبي فقط — حقول ودرجات مصطنعة؛ لا يتضمن حكماً واقعياً.",
+          scoreNeedsEvidence: "اختر فئة وأضف تعليلاً ومصدراً أو أفرغ الدرجة لحفظ السجل دون تقييم."
         },
         fa: {
           skip: "رفتن به محتوا", brand: "مشاعات جهانی در برابر سازمان ملل", languageLabel: "زبان",
           print: "چاپ / PDF", printPdf: "چاپ / ذخیره PDF", reset: "بازنشانی", headline: "دفتر زنده‌ای برای مکان‌هایی که با هم شریکیم.",
           intro: "پیشنهادهای مربوط به مشاعات جهانی را از گفت‌وگو و رأی سازمان ملل تا تعهدهای عملی دنبال کنید.",
-          exportJson: "خروجی JSON", exportMarkdown: "خروجی Markdown", scoreboard: "تابلو وضعیت", scoreboardHint: "نمایی کوتاه از سوابق فعلی",
-          sampleData: "داده‌های نمونه", trackedRecords: "سوابق ثبت‌شده", globalDecisions: "تصمیم‌های جهانی",
+          exportJson: "خروجی JSON", exportMarkdown: "خروجی Markdown", scoreboard: "SCOREBOARD", scoreboardHint: "اصول راهنمایی می‌کنند؛ تصمیم را کنشگران سازمان ملل می‌گیرند. راهنمایی، رأی، تصمیم و پیامدها را مقایسه کنید.",
+          sampleData: "دمو — ارزیابی رسمی نیست", trackedRecords: "تصمیم‌های ثبت‌شده", globalDecisions: "تصمیم‌های جهانی",
           upcomingEvents: "رویدادهای پیش‌رو", organizations: "سازمان‌ها", ledger: "دفتر مذاکرات",
           ledgerHint: "مواضع مشاعات را با نتایج سازمان ملل مقایسه و تغییرات را ثبت کنید.", addRecord: "افزودن سابقه",
-          newRecord: "سابقه جدید", proposal: "پیشنهاد یا تصمیم", date: "تاریخ", tier: "سطح", local: "محلی",
-          national: "ملی", regional: "منطقه‌ای", global: "جهانی",           commonsVote: "رأی مشاعات", unOutcome: "نتیجه سازمان ملل", unVote: "رأی / وتوی سازمان ملل",
+          newRecord: "سابقه پاسخگویی جدید", proposal: "پیشنهاد یا تصمیم", decisionTitle: "عنوان تصمیم یا پیشنهاد", date: "تاریخ", tier: "سطح", local: "محلی",
+          national: "ملی", regional: "منطقه‌ای", global: "جهانی", commonsVote: "راهنمایی / شمارش مشاعات", unOutcome: "تصمیم سازمان ملل", unVote: "رأی / وتوی اعضای سازمان ملل",
           impact: "اثر", high: "زیاد", moderate: "متوسط", emerging: "در حال شکل‌گیری", note: "یادداشت / نشانه اجرا",
-          saveRecord: "ذخیره سابقه", cancel: "لغو", allTiers: "همه سطوح", filterRecords: "فیلتر سوابق بر اساس سطح",
+          saveRecord: "ذخیره سابقه پاسخگویی", cancel: "لغو", allTiers: "همه سطوح", filterRecords: "فیلتر سوابق بر اساس سطح",
           calendar: "تقویم رویدادها", calendarHint: "تاریخ‌ها و یادآورها", addEvent: "افزودن رویداد",
           calendarExport: "تقویم", exportReminders: "خروجی یادآورها (.ics)", scheduleEvent: "برنامه‌ریزی رویداد",
           eventName: "نام رویداد", dateAndTime: "تاریخ و ساعت", location: "مکان / پیوند", eventNote: "هدف",
@@ -933,30 +1295,88 @@
           eventSaved: "رویداد به تقویم افزوده شد.", saveFailed: "مرورگر نتوانست تغییر را ذخیره کند. برای نگهداری نسخه، داده‌ها را خروجی بگیرید.",
           resetConfirm: "دفتر به داده‌های نمونه اولیه بازگردد؟ تغییرات ذخیره‌شده حذف می‌شوند.",
           resetDone: "دفتر نمونه بازیابی شد.", reminderExported: "یادآورهای تقویم دریافت شدند.",
-          filterAnnounce: "نمایش {count} سابقه برای سطح {tier}.", schedule: "برنامه‌ریزی", sampleRecord: "نمونه نمایشی"
+          filterAnnounce: "نمایش {count} سابقه برای سطح {tier}.", schedule: "برنامه‌ریزی", sampleRecord: "نمونه نمایشی",
+          productTitle: "The Global Commons vs The UN", accountabilityIntro: "اصول راهنمایی می‌کنند؛ کنشگران سازمان ملل تصمیم می‌گیرند. تابلو هم‌سویی، مخالفت، مصالحه و دلیل آن‌ها را نشان می‌دهد.",
+          overallReconciliation: "هم‌سویی کلی", dailyReconciliation: "هم‌سویی امروز", outOf100: "/ ۱۰۰",
+          howScoresWork: "روش محاسبه امتیاز:", scoreMethod: "ارزیاب امتیاز هم‌سویی ۰ تا ۱۰۰ و دسته‌بندی جداگانه را دستی وارد می‌کند. فقط تصمیم‌های غیرنمایشی دارای امتیاز، توضیح و متن منبع وارد میانگین می‌شوند. میانگین کلی و روزانه با وزن برابر محاسبه و به عدد صحیح گرد می‌شوند؛ روز بر اساس تاریخ محلی مرورگر است. امتیاز از شمارش رأی نتیجه‌گیری نمی‌شود و منابع مستقلاً راستی‌آزمایی نشده‌اند.",
+          scoreSourceDemo: "فقط دمو", scoreSourceEvidence: "مبنای امتیاز ثبت شده",
+          demoOverallNote: "فقط دمو — میانگین برابر {count} سناریوی ساختگی؛ ارزیابی عملکرد واقعی سازمان ملل نیست.",
+          realOverallNote: "میانگین برابر {count} تصمیم غیرنمایشی دارای امتیاز، توضیح و منبع. منابع مستقلاً راستی‌آزمایی نشده‌اند.",
+          noOverallScore: "هنوز امتیاز مستند وجود ندارد. برای محاسبه، امتیاز، توضیح و منبع وارد کنید.",
+          dailyNoDecisions: "در {date} تصمیمی ثبت نشده؛ امتیاز روزانه در دسترس نیست.",
+          dailyUnscored: "{count} تصمیم در {date} ثبت شده، اما هیچ‌کدام هم‌زمان امتیاز، توضیح و منبع ندارند.",
+          dailyScoredNote: "میانگین برابر {count} تصمیم غیرنمایشی مستند در تاریخ محلی {date}.",
+          evidenceFieldRequired: "ارزیاب امتیاز هم‌سویی ۰ تا ۱۰۰ و دسته‌بندی جداگانه را دستی وارد می‌کند.",
+          noScore: "ارزیابی نشده", demoScenario: "سناریوی نمایشی", principlesAdvise: "راهنمایی اصول",
+          actorsDecide: "تصمیم کنشگران سازمان ملل", principleReferences: "اصول نام‌برده / ارجاع‌های چارچوب",
+          principleAdvice: "اصول چه راهنمایی کردند؟", alignmentCategory: "دسته هم‌سویی",
+          alignmentScore: "امتیاز هم‌سویی (اختیاری)", unassessed: "ارزیابی نشده", aligned: "هم‌سو",
+          partial: "تا حدی هم‌سو", opposed: "مخالف", tradeoff: "ترکیبی / مصالحه مبتنی بر اصول",
+          honored: "اصول رعایت‌شده", tradedOff: "اصول مصالحه‌شده", beneficiaries: "چه کسانی سود می‌برند؟",
+          harms: "چه کسانی زیان یا بار را تحمل می‌کنند؟", actorAttribution: "اعضا، نهادهای سازمان ملل، سازمان‌ها و مواضع ثبت‌شده",
+          rationale: "چرا تصمیم هم‌سو یا متفاوت بود؟", evidence: "منابع / شواهد",
+          scoreEvidenceRule: "امتیاز تنها با توضیح و متن منبع/شواهد در میانگین محاسبه می‌شود. سوابق بدون امتیاز دیده می‌شوند اما مستثنا هستند.",
+          noDetails: "ثبت نشده.", demoDataNotice: "فقط دمو — فیلدها و امتیازها ساختگی‌اند؛ هیچ ارزیابی واقعی ارائه نشده.",
+          scoreNeedsEvidence: "دسته هم‌سویی و توضیح و منبع را وارد کنید یا امتیاز را پاک کنید تا سابقه بدون امتیاز ذخیره شود."
         }
       };
 
       const seedEntries = [
         {
-          id: "sample-1", title: "High seas biodiversity framework", tier: "Global", date: "2026-10-28",
-          commonsVote: "18 yes · 3 no · 2 abstain", unVote: "146 yes · 3 no · no veto", unOutcome: "Resolution adopted",
-          impact: "High", summary: "Shared monitoring language advanced; implementation reporting remains the next test."
+          id: "sample-1", title: "DEMO scenario: shared high-seas habitat rules", tier: "Global", date: "2026-10-28",
+          commonsVote: "DEMO — enter sourced advice or tally", unVote: "DEMO — enter member tally and veto record",
+          unOutcome: "DEMO — enter the recorded UN decision", alignmentType: "partial", alignmentScore: 68, isDemo: true,
+          principleRefs: "DEMO — add the exact principle name, framework, and provision; no catalog is assumed.",
+          principleAdvice: "DEMO — replace with the cited principle's advice for this decision.",
+          principlesHonored: "DEMO — identify honored principles and cite the decision text.",
+          principlesTradedOff: "DEMO — identify any trade-off, or state none with evidence.",
+          beneficiaries: "DEMO — identify beneficiaries from sourced evidence.",
+          harms: "DEMO — identify who bears harm or burden from sourced evidence.",
+          actorAttributions: "DEMO — identify member states, UN bodies, organizations, their positions, and source records.",
+          rationale: "DEMO ONLY — explain alignment and discrepancy using the decision record.",
+          evidence: "DEMO ONLY — no source supplied. Add a primary-source URL or document citation."
         },
         {
-          id: "sample-2", title: "Regional clean-air corridor", tier: "Regional", date: "2026-09-16",
-          commonsVote: "12 yes · 1 no · 1 abstain", unVote: "14 yes · 2 no · no veto", unOutcome: "Regional compact endorsed",
-          impact: "Moderate", summary: "Members agreed to publish a common emissions baseline before the next review."
+          id: "sample-2", title: "DEMO scenario: cross-border clean-air corridor", tier: "Regional", date: "2026-09-16",
+          commonsVote: "DEMO — enter sourced advice or tally", unVote: "DEMO — enter member tally and veto record",
+          unOutcome: "DEMO — enter the recorded UN decision", alignmentType: "aligned", alignmentScore: 82, isDemo: true,
+          principleRefs: "DEMO — add the exact principle name, framework, and provision; no catalog is assumed.",
+          principleAdvice: "DEMO — replace with the cited principle's advice for this decision.",
+          principlesHonored: "DEMO — identify honored principles and cite the decision text.",
+          principlesTradedOff: "DEMO — identify any trade-off, or state none with evidence.",
+          beneficiaries: "DEMO — identify beneficiaries from sourced evidence.",
+          harms: "DEMO — identify who bears harm or burden from sourced evidence.",
+          actorAttributions: "DEMO — identify member states, UN bodies, organizations, their positions, and source records.",
+          rationale: "DEMO ONLY — explain alignment and discrepancy using the decision record.",
+          evidence: "DEMO ONLY — no source supplied. Add a primary-source URL or document citation."
         },
         {
-          id: "sample-3", title: "Critical minerals disclosure standard", tier: "National", date: "2026-08-04",
-          commonsVote: "9 yes · 4 no · 2 abstain", unVote: "Not called to vote", unOutcome: "Debate continued",
-          impact: "Emerging", summary: "Disclosure language is under review; community consultation is still open."
+          id: "sample-3", title: "DEMO scenario: mineral supply-chain disclosure", tier: "National", date: "2026-08-04",
+          commonsVote: "DEMO — enter sourced advice or tally", unVote: "DEMO — enter member tally and veto record",
+          unOutcome: "DEMO — enter the recorded UN decision", alignmentType: "opposed", alignmentScore: 28, isDemo: true,
+          principleRefs: "DEMO — add the exact principle name, framework, and provision; no catalog is assumed.",
+          principleAdvice: "DEMO — replace with the cited principle's advice for this decision.",
+          principlesHonored: "DEMO — identify honored principles and cite the decision text.",
+          principlesTradedOff: "DEMO — identify any trade-off, or state none with evidence.",
+          beneficiaries: "DEMO — identify beneficiaries from sourced evidence.",
+          harms: "DEMO — identify who bears harm or burden from sourced evidence.",
+          actorAttributions: "DEMO — identify member states, UN bodies, organizations, their positions, and source records.",
+          rationale: "DEMO ONLY — explain alignment and discrepancy using the decision record.",
+          evidence: "DEMO ONLY — no source supplied. Add a primary-source URL or document citation."
         },
         {
-          id: "sample-4", title: "Community watershed restoration fund", tier: "Local", date: "2026-06-11",
-          commonsVote: "15 yes · 0 no · 1 abstain", unVote: "No UN vote; local measure", unOutcome: "Pilot commitment recorded",
-          impact: "High", summary: "Local stewards set a shared water-quality checkpoint for the next season."
+          id: "sample-4", title: "DEMO scenario: community watershed restoration", tier: "Local", date: "2026-06-11",
+          commonsVote: "DEMO — enter sourced advice or tally", unVote: "DEMO — enter member tally and veto record",
+          unOutcome: "DEMO — enter the recorded UN decision", alignmentType: "tradeoff", alignmentScore: 62, isDemo: true,
+          principleRefs: "DEMO — add the exact principle name, framework, and provision; no catalog is assumed.",
+          principleAdvice: "DEMO — replace with the cited principle's advice for this decision.",
+          principlesHonored: "DEMO — identify honored principles and cite the decision text.",
+          principlesTradedOff: "DEMO — identify any trade-off, or state none with evidence.",
+          beneficiaries: "DEMO — identify beneficiaries from sourced evidence.",
+          harms: "DEMO — identify who bears harm or burden from sourced evidence.",
+          actorAttributions: "DEMO — identify member states, UN bodies, organizations, their positions, and source records.",
+          rationale: "DEMO ONLY — explain alignment and discrepancy using the decision record.",
+          evidence: "DEMO ONLY — no source supplied. Add a primary-source URL or document citation."
         }
       ];
 
@@ -982,6 +1402,52 @@
       const translate = (key) => (translations[state.language] && translations[state.language][key]) || translations.en[key] || key;
       const safeText = (value) => String(value ?? "");
 
+      function formatMessage(key, values = {}) {
+        return Object.entries(values).reduce((message, [name, value]) => message.replaceAll(`{${name}}`, String(value)), translate(key));
+      }
+
+      function numericScore(value) {
+        if (value === null || value === undefined || value === "") return null;
+        const score = Number(value);
+        return Number.isInteger(score) && score >= 0 && score <= 100 ? score : null;
+      }
+
+      function normalizeEntry(entry) {
+        return {
+          ...entry,
+          isDemo: entry.isDemo === true,
+          alignmentType: ["aligned", "partial", "opposed", "tradeoff"].includes(entry.alignmentType) ? entry.alignmentType : "unassessed",
+          alignmentScore: numericScore(entry.alignmentScore),
+          principleRefs: entry.principleRefs || "",
+          principleAdvice: entry.principleAdvice || "",
+          principlesHonored: entry.principlesHonored || "",
+          principlesTradedOff: entry.principlesTradedOff || "",
+          beneficiaries: entry.beneficiaries || "",
+          harms: entry.harms || "",
+          actorAttributions: entry.actorAttributions || "",
+          rationale: entry.rationale || entry.summary || "",
+          evidence: entry.evidence || ""
+        };
+      }
+
+      function hasEvidenceScore(entry) {
+        return !entry.isDemo
+          && numericScore(entry.alignmentScore) !== null
+          && entry.alignmentType !== "unassessed"
+          && Boolean(safeText(entry.rationale).trim())
+          && Boolean(safeText(entry.evidence).trim());
+      }
+
+      function averageScore(entries) {
+        return entries.length
+          ? Math.round(entries.reduce((total, entry) => total + numericScore(entry.alignmentScore), 0) / entries.length)
+          : null;
+      }
+
+      function localDateString(date = new Date()) {
+        return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      }
+
       function notify(message) {
         const toast = $("#toast");
         toast.textContent = message;
@@ -997,7 +1463,10 @@
           const parsed = JSON.parse(saved);
           if (!parsed || !Array.isArray(parsed.entries) || !Array.isArray(parsed.events)) throw new Error("Saved scoreboard data has an unexpected shape.");
           state = {
-            entries: parsed.entries,
+            entries: parsed.entries.map((entry) => {
+              const sample = seedEntries.find((seed) => seed.id === entry.id);
+              return sample ? clone(sample) : normalizeEntry(entry);
+            }),
             events: parsed.events,
             language: translations[parsed.language] ? parsed.language : "en"
           };
@@ -1045,12 +1514,59 @@
         document.documentElement.dir = ["ar", "fa"].includes(state.language) ? "rtl" : "ltr";
       }
 
+      function getScoreSummary() {
+        const now = new Date();
+        const sourcedEntries = state.entries.filter(hasEvidenceScore);
+        const demoEntries = state.entries.filter((entry) => entry.isDemo && numericScore(entry.alignmentScore) !== null);
+        const overallEntries = sourcedEntries.length ? sourcedEntries : demoEntries;
+        const today = localDateString(now);
+        const todayLabel = formatDate(today);
+        const todayEntries = state.entries.filter((entry) => !entry.isDemo && entry.date === today);
+        const todayScored = todayEntries.filter(hasEvidenceScore);
+        return {
+          overall: {
+            score: averageScore(overallEntries),
+            source: sourcedEntries.length ? "evidence" : demoEntries.length ? "demo" : "none",
+            count: overallEntries.length
+          },
+          today: {
+            date: today,
+            dateLabel: todayLabel,
+            score: averageScore(todayScored),
+            decisionCount: todayEntries.length,
+            scoredCount: todayScored.length
+          }
+        };
+      }
+
       function renderScores() {
         $("#score-records").textContent = state.entries.length;
         $("#score-global").textContent = state.entries.filter((entry) => entry.tier === "Global").length;
         const now = new Date();
         $("#score-events").textContent = state.events.filter((event) => new Date(event.date) >= now).length;
         $("#score-contacts").textContent = seedContacts.length;
+
+        const scores = getScoreSummary();
+        $("#score-overall-value").textContent = scores.overall.score === null ? "—" : scores.overall.score;
+        $("#score-overall-source").textContent = translate({
+          evidence: "scoreSourceEvidence",
+          demo: "scoreSourceDemo",
+          none: "noScore"
+        }[scores.overall.source]);
+        $("#score-overall-source").classList.toggle("score-source-real", scores.overall.source === "evidence");
+        $("#score-overall-note").textContent = scores.overall.source === "evidence"
+          ? formatMessage("realOverallNote", { count: scores.overall.count })
+          : scores.overall.source === "demo"
+            ? formatMessage("demoOverallNote", { count: scores.overall.count })
+            : translate("noOverallScore");
+
+        $("#score-daily-value").textContent = scores.today.score === null ? "—" : scores.today.score;
+        $("#score-daily-date").textContent = scores.today.dateLabel;
+        $("#score-daily-note").textContent = scores.today.scoredCount
+          ? formatMessage("dailyScoredNote", { count: scores.today.scoredCount, date: scores.today.dateLabel })
+          : scores.today.decisionCount
+            ? formatMessage("dailyUnscored", { count: scores.today.decisionCount, date: scores.today.dateLabel })
+            : formatMessage("dailyNoDecisions", { date: scores.today.dateLabel });
       }
 
       function renderEntries() {
@@ -1069,18 +1585,52 @@
           records.forEach((entry) => {
             const item = document.createElement("li");
             item.className = "ledger-item";
+            const score = numericScore(entry.alignmentScore);
+            const scored = hasEvidenceScore(entry);
+            const statusClass = entry.isDemo ? "demo" : scored ? "assessed" : "unscored";
+            const statusText = entry.isDemo ? translate("demoScenario") : scored ? translate("scoreSourceEvidence") : translate("noScore");
+            const scoreText = score === null
+              ? escapeHtml(translate("noScore"))
+              : `${score}<small> ${escapeHtml(translate("outOf100"))}</small>`;
+            const field = (value) => escapeHtml(value || translate("noDetails"));
             item.innerHTML = `
               <div class="record-topline">
                 <span class="tier-label tier-${escapeHtml(entry.tier.toLowerCase())}">${escapeHtml(tierName(entry.tier))}</span>
                 <time class="record-date" datetime="${escapeHtml(entry.date)}">${escapeHtml(formatDate(entry.date))}</time>
               </div>
               <h3 class="record-title">${escapeHtml(entry.title)}</h3>
-              <p class="record-summary">${escapeHtml(entry.summary || translate("sampleRecord"))}</p>
-              <div class="record-facts">
-                <div><span class="fact-label">${escapeHtml(translate("commonsPosition"))}</span><span class="fact-value">${escapeHtml(entry.commonsVote)}</span></div>
-                <div><span class="fact-label">${escapeHtml(translate("unVoteResult"))}</span><span class="fact-value">${escapeHtml(entry.unVote || "—")}</span></div>
-                <div><span class="fact-label">${escapeHtml(translate("unOutcomeLabel"))}</span><span class="fact-value">${escapeHtml(entry.unOutcome)}</span></div>
-                <div><span class="fact-label">${escapeHtml(translate("impactLabel"))}</span><span class="fact-value ${entry.impact === "High" ? "impact" : "impact-moderate"}">${escapeHtml(impactName(entry.impact))}</span></div>
+              <span class="record-status ${statusClass}">${escapeHtml(statusText)}</span>
+              ${entry.isDemo ? `<p class="record-summary">${escapeHtml(translate("demoDataNotice"))}</p>` : ""}
+              <div class="record-score">
+                <span class="record-score-value">${scoreText}</span>
+                <span class="alignment-tag alignment-${escapeHtml(entry.alignmentType)}">${escapeHtml(alignmentName(entry.alignmentType))}</span>
+              </div>
+              <div class="comparison-grid">
+                <section class="comparison-side">
+                  <h4>${escapeHtml(translate("principlesAdvise"))}</h4>
+                  <span class="fact-label">${escapeHtml(translate("principleReferences"))}</span>
+                  <p>${field(entry.principleRefs)}</p>
+                  <span class="fact-label">${escapeHtml(translate("principleAdvice"))}</span>
+                  <p>${field(entry.principleAdvice)}</p>
+                </section>
+                <section class="comparison-side decision-side">
+                  <h4>${escapeHtml(translate("actorsDecide"))}</h4>
+                  <span class="fact-label">${escapeHtml(translate("unOutcome"))}</span>
+                  <p>${field(entry.unOutcome)}</p>
+                  <span class="fact-label">${escapeHtml(translate("commonsVote"))}</span>
+                  <p>${field(entry.commonsVote)}</p>
+                  <span class="fact-label">${escapeHtml(translate("unVote"))}</span>
+                  <p>${field(entry.unVote)}</p>
+                </section>
+              </div>
+              <div class="accountability-grid">
+                <div class="accountability-field"><h4>${escapeHtml(translate("honored"))}</h4><p>${field(entry.principlesHonored)}</p></div>
+                <div class="accountability-field"><h4>${escapeHtml(translate("tradedOff"))}</h4><p>${field(entry.principlesTradedOff)}</p></div>
+                <div class="accountability-field"><h4>${escapeHtml(translate("beneficiaries"))}</h4><p>${field(entry.beneficiaries)}</p></div>
+                <div class="accountability-field"><h4>${escapeHtml(translate("harms"))}</h4><p>${field(entry.harms)}</p></div>
+                <div class="accountability-field wide"><h4>${escapeHtml(translate("actorAttribution"))}</h4><p>${field(entry.actorAttributions)}</p></div>
+                <div class="accountability-field wide"><h4>${escapeHtml(translate("rationale"))}</h4><p>${field(entry.rationale)}</p></div>
+                <div class="accountability-field wide"><h4>${escapeHtml(translate("evidence"))}</h4><p>${field(entry.evidence)}</p></div>
               </div>`;
             list.append(item);
           });
@@ -1161,6 +1711,16 @@
         return translate(keys[tier] || tier);
       }
 
+      function alignmentName(alignment) {
+        return translate({
+          aligned: "aligned",
+          partial: "partial",
+          opposed: "opposed",
+          tradeoff: "tradeoff",
+          unassessed: "unassessed"
+        }[alignment] || "unassessed");
+      }
+
       function impactName(impact) {
         const keys = { High: "highImpact", Moderate: "moderateImpact", Emerging: "emergingImpact" };
         return translate(keys[impact] || impact);
@@ -1185,9 +1745,17 @@
       }
 
       function exportData() {
+        const scores = getScoreSummary();
         return {
           exportedAt: new Date().toISOString(),
-          source: "Global Commons vs The UN Scoreboard — illustrative local record",
+          source: "User-maintained local ledger; sources are not independently verified.",
+          scoring: {
+            entryScore: "Manual 0–100 reviewer assessment; alignment category is recorded separately.",
+            inclusion: "Only non-demo entries with an integer score, assessed category, rationale, and evidence text are included.",
+            aggregation: "Equal-weight arithmetic mean rounded to the nearest whole point.",
+            overall: scores.overall,
+            daily: { ...scores.today, basis: "Browser-local calendar date." }
+          },
           entries: state.entries,
           events: state.events,
           organizations: seedContacts
@@ -1200,23 +1768,57 @@
       }
 
       function exportMarkdown() {
+        const scores = getScoreSummary();
         const lines = [
           "# The Global Commons vs The UN — Scoreboard",
           "",
           `Exported: ${new Date().toISOString()}`,
           "",
-          "> Illustrative local record. Verify sample information before external use.",
+          "> User-maintained local record. Demo scenarios are synthetic. Entered source text is not independently verified.",
+          "",
+          "## Reconciliation method",
+          "",
+          "- Each decision receives a manual integer score from 0 to 100 and a separate alignment category; vote totals do not calculate the score.",
+          "- Only non-demo decisions with a score, assessed category, rationale, and evidence text are included in real aggregates.",
+          "- Overall and daily scores are equal-weight arithmetic means rounded to the nearest whole point. The daily window uses the browser's local calendar date.",
+          `- Overall: ${scores.overall.score === null ? "unavailable" : `${scores.overall.score} / 100`} (${scores.overall.source}; ${scores.overall.count} decisions).`,
+          `- Today (${mdCell(scores.today.dateLabel)}): ${scores.today.score === null ? "unavailable" : `${scores.today.score} / 100`} (${scores.today.scoredCount} scored of ${scores.today.decisionCount} recorded decisions).`,
           "",
           "## Deliberation ledger",
-          "",
-          "| Date | Tier | Proposal / decision | Commons vote | UN vote / veto | UN outcome | Impact |",
-          "| --- | --- | --- | --- | --- | --- | --- |"
+          ""
         ];
         state.entries.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).forEach((entry) => {
-          lines.push(`| ${mdCell(entry.date)} | ${mdCell(entry.tier)} | ${mdCell(entry.title)} | ${mdCell(entry.commonsVote)} | ${mdCell(entry.unVote || "—")} | ${mdCell(entry.unOutcome)} | ${mdCell(entry.impact)} |`);
-          if (entry.summary) lines.push(`\n${entry.summary}\n`);
+          const score = numericScore(entry.alignmentScore);
+          lines.push(
+            `### ${mdCell(entry.title)}`,
+            "",
+            `- Date / tier: ${mdCell(entry.date)} · ${mdCell(entry.tier)}`,
+            `- Reconciliation: ${score === null ? "not scored" : `${score} / 100`} · ${mdCell(alignmentName(entry.alignmentType))}${entry.isDemo ? " · DEMO ONLY" : ""}`,
+            "",
+            "#### Principles advise",
+            "",
+            `- Named references: ${mdCell(entry.principleRefs || "Not recorded")}`,
+            `- Advice: ${mdCell(entry.principleAdvice || "Not recorded")}`,
+            "",
+            "#### UN actors decide",
+            "",
+            `- Decision / outcome: ${mdCell(entry.unOutcome || "Not recorded")}`,
+            `- Commons advice / tally: ${mdCell(entry.commonsVote || "Not recorded")}`,
+            `- UN member vote / veto: ${mdCell(entry.unVote || "Not recorded")}`,
+            "",
+            "#### Accountability breakdown",
+            "",
+            `- Principles honored: ${mdCell(entry.principlesHonored || "Not recorded")}`,
+            `- Principles traded off: ${mdCell(entry.principlesTradedOff || "Not recorded")}`,
+            `- Beneficiaries: ${mdCell(entry.beneficiaries || "Not recorded")}`,
+            `- Harms / burdens: ${mdCell(entry.harms || "Not recorded")}`,
+            `- Actors and attributed positions: ${mdCell(entry.actorAttributions || "Not recorded")}`,
+            `- Rationale: ${mdCell(entry.rationale || entry.summary || "Not recorded")}`,
+            `- Source / evidence text: ${mdCell(entry.evidence || "Not recorded")}`,
+            ""
+          );
         });
-        lines.push("", "## Upcoming events", "");
+        lines.push("## Events", "");
         state.events.slice().sort((a, b) => String(a.date).localeCompare(String(b.date))).forEach((event) => {
           lines.push(`- **${mdCell(formatDate(event.date, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))} — ${mdCell(event.title)}**${event.location ? ` · ${mdCell(event.location)}` : ""}${event.reminder ? " · reminder on" : ""}`);
         });
@@ -1307,11 +1909,40 @@
         const form = event.currentTarget;
         if (!form.reportValidity()) return;
         const data = new FormData(form);
-        state.entries.unshift({
-          id: `entry-${Date.now()}`, title: data.get("title").trim(), tier: data.get("tier"),
-          date: data.get("date"), commonsVote: data.get("commonsVote").trim(), unVote: data.get("unVote").trim(), unOutcome: data.get("unOutcome").trim(),
-          impact: data.get("impact"), summary: data.get("summary").trim()
-        });
+        const value = (name) => String(data.get(name) ?? "").trim();
+        const scoreText = value("alignmentScore");
+        const alignmentType = value("alignmentType");
+        const rationale = value("rationale");
+        const evidence = value("evidence");
+        const score = scoreText === "" ? null : numericScore(scoreText);
+        const message = $("#entry-message");
+        message.textContent = "";
+        if (scoreText !== "" && (score === null || alignmentType === "unassessed" || !rationale || !evidence)) {
+          message.textContent = translate("scoreNeedsEvidence");
+          $("#entry-score").focus();
+          return;
+        }
+        state.entries.unshift(normalizeEntry({
+          id: `entry-${Date.now()}`,
+          title: value("title"),
+          tier: value("tier"),
+          date: value("date"),
+          principleRefs: value("principleRefs"),
+          principleAdvice: value("principleAdvice"),
+          commonsVote: value("commonsVote"),
+          unVote: value("unVote"),
+          unOutcome: value("unOutcome"),
+          alignmentType,
+          alignmentScore: score,
+          principlesHonored: value("principlesHonored"),
+          principlesTradedOff: value("principlesTradedOff"),
+          beneficiaries: value("beneficiaries"),
+          harms: value("harms"),
+          actorAttributions: value("actorAttributions"),
+          rationale,
+          evidence,
+          isDemo: false
+        }));
         activeFilter = "All";
         form.reset();
         closeForm("#entry-form", "#toggle-entry");
